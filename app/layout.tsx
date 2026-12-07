@@ -11,6 +11,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { ScrollProgressBar } from '@/components/ScrollProgressBar';
 import { NavigationProgressBar } from '@/components/NavigationProgressBar';
 import { ScrollToTop } from '@/components/ScrollToTop';
+import { DiscordOverlay } from '@/components/DiscordOverlay';
 import { constructMetadata, getWebsiteJsonLd } from '@/lib/seo';
 import { GA_TRACKING_ID } from '@/lib/gtag';
 
@@ -90,6 +91,7 @@ export default function RootLayout({
                 {children}
               </div>
               <SiteFooter />
+              <DiscordOverlay />
               <ScrollToTop />
             </ModalProvider>
           </ToastProvider>
