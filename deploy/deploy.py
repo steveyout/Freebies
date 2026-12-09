@@ -158,12 +158,17 @@ pnpm install --prod=false
 echo "🔄 Safely synchronizing resources with database..."
 node --env-file=.env ./node_modules/tsx/dist/cli.mjs db/syncResources.ts || true
 
-echo "🏗️ Compiling Next.js production bundle..."
-pnpm run build
+echo "🏗️ Compiling Next.js production bundle (zero-downtime staging)..."
+rm -rf .next-build
+NEXT_TELEMETRY_DISABLED=1 NEXT_DIST_DIR=.next-build ./node_modules/.bin/next build < /dev/null
+rm -rf .next-old
+[ -d .next ] && mv .next .next-old || true
+mv .next-build .next
+rm -rf .next-old
 
-echo "⚡ Reloading PM2 process..."
+echo "⚡ Restarting PM2 process..."
 if pm2 list | grep -q "freebies"; then
-  pm2 reload deploy/ecosystem.config.cjs --update-env
+  pm2 restart freebies --update-env
 else
   pm2 start deploy/ecosystem.config.cjs
 fi

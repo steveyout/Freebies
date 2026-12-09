@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { exec } from 'child_process';
+import { spawn } from 'child_process';
 import { AuditLog, initDb } from '@/db/models';
 
 const VALID_SECRETS = [
@@ -29,6 +29,9 @@ export async function POST(req: NextRequest) {
     });
 
     const script = `
+      exec >> /tmp/freebies-deploy.log 2>&1
+      flock -n 200 || { echo "Deploy already in progress"; exit 0; }
+      set -e
       export PATH="$HOME/.nvm/versions/node/v22.22.3/bin:$HOME/.local/share/pnpm:$HOME/.npm-global/bin:$PATH:/usr/local/bin:/usr/bin:/bin"
       export NVM_DIR="$HOME/.nvm"
       [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" || true
@@ -38,29 +41,26 @@ export async function POST(req: NextRequest) {
       git reset --hard origin/main
       pnpm install --prod=false
       node --env-file=.env ./node_modules/tsx/dist/cli.mjs db/syncResources.ts || true
-      pnpm run build
-      pm2 reload deploy/ecosystem.config.cjs --update-env || pm2 start deploy/ecosystem.config.cjs
+
+      # Zero-downtime build into staging directory, then atomic swap
+      rm -rf .next-build
+      NEXT_TELEMETRY_DISABLED=1 NEXT_DIST_DIR=.next-build ./node_modules/.bin/next build < /dev/null
+      rm -rf .next-old
+      [ -d .next ] && mv .next .next-old || true
+      mv .next-build .next
+      rm -rf .next-old
+
+      pm2 restart freebies --update-env || pm2 start deploy/ecosystem.config.cjs
       pm2 save
     `;
 
-    const child = exec(script, {
+    // Run detached with flock so pm2 restart does not kill the deploy script mid-flight
+    const child = spawn('bash', ['-c', `${script} 200>/tmp/freebies-deploy.lock`], {
       cwd: '/home/steveyout/streaming/freebies',
+      detached: true,
+      stdio: 'ignore',
     });
-
-    child.on('exit', async (code) => {
-      try {
-        await initDb();
-        await AuditLog.create({
-          adminUsername: 'CI_DEPLOY',
-          action: code === 0 ? 'DEPLOY_SUCCESS' : 'DEPLOY_FAILED',
-          targetType: 'SYSTEM',
-          targetId: null,
-          details: `Production build and PM2 reload exited with code ${code}`,
-        });
-      } catch (err) {
-        console.error('Audit log recording error:', err);
-      }
-    });
+    child.unref();
 
     return NextResponse.json({
       success: true,
