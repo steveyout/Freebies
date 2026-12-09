@@ -287,6 +287,21 @@ export const FMHY_CATEGORIES: Category[] = [
             dateAdded: '2026-10-16',
             addedBy: 'anonymous',
             githubFile: 'src/data/categories/streaming.md'
+          },
+          {
+            id: 'tiktokvdl',
+            title: 'TikTokVDL',
+            url: 'https://tiktokvdl.com',
+            description: 'Free browser-based tool to preview and save public TikTok videos as MP4 files without installing an app, browser extension, or signing in.',
+            category: 'streaming',
+            subcategory: 'media-players',
+            tags: ['Web Tool', 'Free', 'No Login', 'MP4'],
+            isOpenSource: false,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-07',
+            addedBy: 'Ceelog',
+            githubFile: 'data/streaming.md'
           }
         ]
       },
