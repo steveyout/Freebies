@@ -741,6 +741,22 @@ export const FMHY_CATEGORIES: Category[] = [
             badge: '⚡ Fast Optimizer',
             lastVerified: '2026-07',
             githubFile: 'src/data/categories/design.md'
+          },
+          {
+            id: 'magic-hour-ai-image-editor',
+            title: 'Magic Hour AI Image Editor',
+            url: 'https://magichour.ai/products/ai-image-editor',
+            description: 'Browser-based AI image editor and creative studio for prompt-based edits, background removal, upscaling, and image-to-video workflows with a free tier (daily credits with free account).',
+            category: 'design-assets',
+            subcategory: 'web-editors',
+            tags: ['Web Editor', 'AI Image', 'Freemium', 'Browser Tool'],
+            isOpenSource: false,
+            isNoReg: false,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-17',
+            addedBy: 'runshouse',
+            githubFile: 'src/data/categories/design.md'
           }
         ]
       },
