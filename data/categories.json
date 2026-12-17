@@ -25793,6 +25793,29 @@
         "description": "Curated Subtitle Tools resources.",
         "items": [
           {
+            "id": "caption-preflight",
+            "title": "Caption Preflight",
+            "url": "https://kit.chcbz.net/caption-preflight/",
+            "description": "Free browser-based SRT checker for timing overlaps, reading speed, and line length with a cue-numbered CSV report. No account is needed and subtitle files are not uploaded.",
+            "category": "streaming",
+            "subcategory": "Subtitle Tools",
+            "tags": [
+              "Subtitles",
+              "SRT",
+              "Web Tool",
+              "Open Source"
+            ],
+            "isStarred": false,
+            "isOpenSource": true,
+            "isNoAds": true,
+            "isNoReg": true,
+            "safetyRating": "Safe",
+            "badge": null,
+            "lastVerified": "2026-12",
+            "dateAdded": "2026-12-13",
+            "addedBy": "chcbz"
+          },
+          {
             "id": "fmhy-elsubtitle",
             "title": "elSubtitle",
             "url": "https://www.elsubtitle.com/",
