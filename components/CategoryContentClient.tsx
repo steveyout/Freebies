@@ -176,20 +176,27 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
     const seenUrls = new Set<string>();
 
     const normalizeUrl = (u?: string) => (u ? u.trim().replace(/\/+$/, '').toLowerCase() : '');
+    const pickBestOverride = (a: any, b: any) => {
+      if (!a) return b;
+      if (!b) return a;
+      if (Boolean(a.isSuperStarred) !== Boolean(b.isSuperStarred)) {
+        return a.isSuperStarred ? a : b;
+      }
+      if (Boolean(a.isStarred) !== Boolean(b.isStarred)) {
+        return a.isStarred ? a : b;
+      }
+      const timeA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
+      const timeB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+      if (timeA !== timeB) return timeA > timeB ? a : b;
+      return (b.score ?? 0) > (a.score ?? 0) ? b : a;
+    };
 
     // Index dynamicOverrides by both id and normalized url so DB rows match even if IDs differ
     const overridesByUrl = new Map<string, any>();
     dynamicOverrides.forEach((r) => {
       const norm = normalizeUrl(r?.url);
       if (!norm) return;
-      const prev = overridesByUrl.get(norm);
-      if (
-        !prev ||
-        (r.isSuperStarred && !prev.isSuperStarred) ||
-        (r.isStarred && !prev.isStarred)
-      ) {
-        overridesByUrl.set(norm, r);
-      }
+      overridesByUrl.set(norm, pickBestOverride(overridesByUrl.get(norm), r));
     });
 
     const subsWithOverrides = rawSubs.map((sub) => ({
@@ -205,7 +212,10 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
         const normUrl = normalizeUrl(item.url);
         if (normUrl) seenUrls.add(normUrl);
 
-        const override = dynamicOverrides.get(item.id) || (normUrl ? overridesByUrl.get(normUrl) : undefined);
+        const override = pickBestOverride(
+          dynamicOverrides.get(item.id),
+          normUrl ? overridesByUrl.get(normUrl) : undefined
+        );
         if (!override) {
           targetSub.items.push(item);
           continue;
