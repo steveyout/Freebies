@@ -629,6 +629,22 @@ export const FMHY_CATEGORIES: Category[] = [
             dateAdded: '2026-12-16',
             addedBy: 'pluginmd',
             githubFile: 'src/data/categories/dev.md'
+          },
+          {
+            id: 'maxgrowth-ai-crawler-checker',
+            title: 'MaxGrowth AI Crawler Checker',
+            url: 'https://maxgrowth.ai/en/research/ai-crawler-checker.html',
+            description: 'Free, no-signup browser tool (plus zero-dependency MIT Python CLI at github.com/Pocketaigc/ai-crawler-robots-audit) that audits robots.txt and /llms.txt access rules across 22 AI search and training crawlers including OAI-SearchBot, GPTBot, ClaudeBot, and PerplexityBot.',
+            category: 'dev-tools',
+            subcategory: 'hosting-db',
+            tags: ['SEO', 'GEO', 'AI Crawlers', 'No Login', 'Open Source CLI'],
+            isOpenSource: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-17',
+            addedBy: 'Pocketaigc',
+            githubFile: 'src/data/categories/dev.md'
           }
         ]
       },
