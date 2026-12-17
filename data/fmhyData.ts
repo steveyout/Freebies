@@ -302,6 +302,22 @@ export const FMHY_CATEGORIES: Category[] = [
             dateAdded: '2026-12-07',
             addedBy: 'Ceelog',
             githubFile: 'data/streaming.md'
+          },
+          {
+            id: 'spokesx-free-video-tools',
+            title: 'SpokesX Free Short-Form Video Tools',
+            url: 'https://www.spokesx.com/tools',
+            description: 'Six free browser-based short-form video utilities (9:16 TikTok/Reels/Shorts safe-zone previewer, 130-170 WPM spokesperson script timer, credit and production cost calculators, Hook x Proof x CTA A/B matrix planner, and synthetic media disclosure checklist) with no login or ads.',
+            category: 'streaming',
+            subcategory: 'media-players',
+            tags: ['Web Tool', 'Free', 'No Login', 'Short-Form Video'],
+            isOpenSource: false,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-17',
+            addedBy: 'LanternW',
+            githubFile: 'data/streaming.md'
           }
         ]
       },
