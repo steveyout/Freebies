@@ -30,8 +30,8 @@ export async function POST(req: NextRequest) {
 
     const script = `
       exec >> /tmp/freebies-deploy.log 2>&1
-      flock -n 200 || { echo "Deploy already in progress"; exit 0; }
       set -e
+      echo "=== Deploy started at $(date -u) ==="
       export PATH="$HOME/.nvm/versions/node/v22.22.3/bin:$HOME/.local/share/pnpm:$HOME/.npm-global/bin:$PATH:/usr/local/bin:/usr/bin:/bin"
       export NVM_DIR="$HOME/.nvm"
       [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" || true
@@ -52,10 +52,11 @@ export async function POST(req: NextRequest) {
 
       pm2 restart freebies --update-env || pm2 start deploy/ecosystem.config.cjs
       pm2 save
+      echo "=== Deploy finished at $(date -u) ==="
     `;
 
-    // Run detached with flock so pm2 restart does not kill the deploy script mid-flight
-    const child = spawn('bash', ['-c', `${script} 200>/tmp/freebies-deploy.lock`], {
+    // Run detached under flock so concurrent triggers serialize and pm2 restart does not kill the script
+    const child = spawn('flock', ['-n', '/tmp/freebies-deploy.lock', 'bash', '-c', script], {
       cwd: '/home/steveyout/streaming/freebies',
       detached: true,
       stdio: 'ignore',
