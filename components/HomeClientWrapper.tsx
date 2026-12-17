@@ -23,18 +23,21 @@ import {
 } from 'lucide-react';
 
 interface HomeClientWrapperProps {
-  categories: Category[];
+  categories: (Category & { itemCount?: number })[];
   featuredLinks: LinkItem[];
   allFlatLinks: LinkItem[];
+  totalResourcesCount?: number;
 }
 
 export const HomeClientWrapper: React.FC<HomeClientWrapperProps> = ({
   categories,
   featuredLinks,
   allFlatLinks,
+  totalResourcesCount,
 }) => {
   const { config } = useTheme();
   const { openSearch, bookmarkedItems, toggleBookmark } = useModal();
+  const displayTotalCount = totalResourcesCount ?? allFlatLinks.length;
 
   return (
     <div className="space-y-12 pb-12">
@@ -65,7 +68,7 @@ export const HomeClientWrapper: React.FC<HomeClientWrapperProps> = ({
             >
               <div className="flex items-center gap-2.5">
                 <Search className="w-4 h-4 text-slate-400 group-hover:text-amber-500 transition-colors" />
-                <span>Quick search +{allFlatLinks.length} resources...</span>
+                <span>Quick search +{displayTotalCount.toLocaleString()} resources...</span>
               </div>
               <span className="hidden sm:inline-block font-mono text-xs bg-slate-100 dark:bg-zinc-900 px-2 py-0.5 rounded text-slate-400 border border-slate-200 dark:border-zinc-700">
                 Ctrl+K
@@ -85,7 +88,7 @@ export const HomeClientWrapper: React.FC<HomeClientWrapperProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200 dark:border-zinc-800 text-xs font-mono">
             <div className="flex items-center gap-2 text-slate-700 dark:text-zinc-300">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span><strong>{allFlatLinks.length}+</strong> Resources</span>
+              <span><strong>{displayTotalCount.toLocaleString()}+</strong> Resources</span>
             </div>
             <div className="flex items-center gap-2 text-slate-700 dark:text-zinc-300">
               <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -144,7 +147,7 @@ export const HomeClientWrapper: React.FC<HomeClientWrapperProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {categories.map((cat) => {
-            const linkCount = cat.subcategories.reduce((acc, s) => acc + s.items.length, 0);
+            const linkCount = cat.itemCount ?? cat.subcategories.reduce((acc, s) => acc + s.items.length, 0);
 
             return (
               <Link

@@ -25,7 +25,8 @@ import {
   StarOff,
   Crown,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Activity
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSocket } from '@/hooks/useSocket';
@@ -67,6 +68,12 @@ export default function AdminResourcesPage() {
   const [editingResource, setEditingResource] = useState<ResourceItem | null>(null);
   const [saving, setSaving] = useState(false);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
+  const [sweeping, setSweeping] = useState(false);
+  const [sweepResult, setSweepResult] = useState<{
+    checked: number;
+    online: number;
+    broken: { id: string; title: string; url: string; category: string; status: number | 'error'; reason: string }[];
+  } | null>(null);
 
   // Multi-select bulk state
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -481,6 +488,33 @@ export default function AdminResourcesPage() {
     }
   };
 
+  const handleHealthSweep = async () => {
+    setSweeping(true);
+    try {
+      const res = await fetch('/api/admin/health-sweep', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          limit: 25,
+          category: selectedCategory,
+          offset: (page - 1) * limit,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSweepResult({
+          checked: data.checked ?? 0,
+          online: data.online ?? 0,
+          broken: Array.isArray(data.broken) ? data.broken : [],
+        });
+      }
+    } catch (err) {
+      console.error('Health sweep failed:', err);
+    } finally {
+      setSweeping(false);
+    }
+  };
+
   const categories = categoryOptions.map((c) => c.id);
   const isAllSelected = resources.length > 0 && selectedIds.size === resources.length;
   const isPartiallySelected = selectedIds.size > 0 && selectedIds.size < resources.length;
@@ -501,6 +535,15 @@ export default function AdminResourcesPage() {
 
         <div className="flex items-center gap-3">
           <button
+            onClick={handleHealthSweep}
+            disabled={sweeping}
+            className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-xl text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer"
+          >
+            <Activity className={`w-4 h-4 text-emerald-400 ${sweeping ? 'animate-pulse' : ''}`} />
+            <span>{sweeping ? 'Sweeping 25 Links...' : 'Link Health Sweep'}</span>
+          </button>
+
+          <button
             onClick={handleOpenCreate}
             className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-lg shadow-indigo-600/30 transition-all hover:scale-105 cursor-pointer"
           >
@@ -509,6 +552,67 @@ export default function AdminResourcesPage() {
           </button>
         </div>
       </div>
+
+      {/* Link Health Sweep Results Panel */}
+      {sweepResult && (
+        <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 text-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Activity className="w-4 h-4 text-emerald-400" />
+              <span className="font-bold text-white">
+                Health Sweep Complete:
+              </span>
+              <span className="text-slate-300">
+                Checked <strong>{sweepResult.checked}</strong> •{' '}
+                <span className="text-emerald-400 font-semibold">{sweepResult.online} online</span> •{' '}
+                <span className="text-rose-400 font-semibold">{sweepResult.broken.length} broken/unreachable</span>
+              </span>
+            </div>
+            <button
+              onClick={() => setSweepResult(null)}
+              className="p-1 text-slate-400 hover:text-white rounded-lg cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {sweepResult.broken.length > 0 && (
+            <div className="divide-y divide-slate-800 rounded-xl bg-slate-950/70 border border-slate-800 max-h-56 overflow-y-auto">
+              {sweepResult.broken.map((b) => (
+                <div key={b.id} className="p-2.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-white truncate">{b.title}</span>
+                      <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[10px]">
+                        {b.reason}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-400 truncate font-mono">{b.url}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <a
+                      href={b.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 text-slate-400 hover:text-indigo-400 bg-slate-900 rounded-lg"
+                      title="Test URL"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      onClick={() => openSingleDelete(b.id, b.title)}
+                      className="p-1.5 text-rose-400 hover:bg-rose-950/60 bg-slate-900 rounded-lg cursor-pointer"
+                      title="Delete Broken Resource"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Filter / Search Bar */}
       <div className="flex flex-col sm:flex-row gap-3">

@@ -63,6 +63,9 @@ export function constructMetadata({
     metadataBase: new URL(SITE_CONFIG.url),
     alternates: {
       canonical: canonicalUrl,
+      types: {
+        'application/rss+xml': `${SITE_CONFIG.url}/rss.xml`,
+      },
     },
     icons: {
       icon: [

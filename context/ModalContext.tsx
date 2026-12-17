@@ -1,7 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { LinkItem } from '@/types/fmhy';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { Category, LinkItem } from '@/types/fmhy';
 import { SearchModal } from '@/components/SearchModal';
 import { ContributeModal } from '@/components/ContributeModal';
 import { GitHubWorkflowGuide } from '@/components/GitHubWorkflowGuide';
@@ -15,7 +15,15 @@ import { SeoHeadManager } from '@/components/SeoHeadManager';
 import { ReportBrokenModal } from '@/components/ReportBrokenModal';
 import { useGitHubDataPoller } from '@/hooks/useGitHubDataPoller';
 import { useToast } from '@/context/ToastContext';
-import { getAllCategories } from '@/lib/data';
+
+const FALLBACK_CATEGORY: Category = {
+  id: 'adblocking',
+  name: 'Adblocking & Privacy',
+  slug: 'adblocking',
+  description: 'Essential tools, DNS blockers, browser extensions, and privacy guides.',
+  iconName: 'ShieldCheck',
+  subcategories: [],
+};
 
 interface ModalContextType {
   openSearch: () => void;
@@ -59,6 +67,23 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Bookmarks
   const [bookmarkedItems, setBookmarkedItems] = useState<LinkItem[]>([]);
+  const [allCategories, setAllCategories] = useState<Category[]>([]);
+  const [totalLinksCount, setTotalLinksCount] = useState<number>(14000);
+
+  const importBookmarks = useCallback((items: LinkItem[]) => {
+    setBookmarkedItems((prev) => {
+      const map = new Map<string, LinkItem>();
+      prev.forEach((i) => map.set(i.id, i));
+      items.forEach((i) => map.set(i.id, i));
+      const updated = Array.from(map.values());
+      try {
+        localStorage.setItem('fmhy_bookmarks', JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  }, []);
 
   useEffect(() => {
     try {
@@ -69,7 +94,39 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     } catch {
       // ignore
     }
-  }, []);
+
+    // Load lightweight category metadata (no 14k+ items array in layout bundle)
+    fetch('/api/categories')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.categories && Array.isArray(data.categories)) {
+          setAllCategories(data.categories);
+        }
+        if (typeof data?.totalResources === 'number' && data.totalResources > 0) {
+          setTotalLinksCount(data.totalResources);
+        }
+      })
+      .catch(() => {});
+
+    // Check for shareable bookmark list parameter (?bookmarks=id1,id2,...)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const sharedIds = params.get('bookmarks');
+      if (sharedIds && sharedIds.trim()) {
+        fetch(`/api/resources?ids=${encodeURIComponent(sharedIds.trim())}`)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (Array.isArray(data?.resources) && data.resources.length > 0) {
+              importBookmarks(data.resources);
+              showToast(`Imported ${data.resources.length} shared bookmark(s)!`, 'success', 3500);
+            }
+          })
+          .catch(() => {});
+      }
+    } catch {
+      // ignore
+    }
+  }, [importBookmarks, showToast]);
 
   const isBookmarked = (id: string) => bookmarkedItems.some((i) => i.id === id);
 
@@ -102,21 +159,6 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  const importBookmarks = (items: LinkItem[]) => {
-    setBookmarkedItems((prev) => {
-      const map = new Map<string, LinkItem>();
-      prev.forEach((i) => map.set(i.id, i));
-      items.forEach((i) => map.set(i.id, i));
-      const updated = Array.from(map.values());
-      try {
-        localStorage.setItem('fmhy_bookmarks', JSON.stringify(updated));
-      } catch {
-        // ignore
-      }
-      return updated;
-    });
-  };
-
   // GitHub Poller
   const {
     syncState,
@@ -145,10 +187,7 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const allCategories = getAllCategories();
-  const allFlatLinks = allCategories.flatMap((c) => c.subcategories.flatMap((s) => s.items));
-  const totalLinksCount = allFlatLinks.length;
-  const defaultCategory = allCategories[0];
+  const defaultCategory = allCategories[0] || FALLBACK_CATEGORY;
 
   const openSearch = () => setIsSearchOpen(true);
   const openContribute = () => setIsContributeOpen(true);

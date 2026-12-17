@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getAllCategories, getFeaturedResources, getAllResources } from '@/lib/data';
+import { getAllCategories, getFeaturedResources, getAllResources, getRecentlyAddedResources } from '@/lib/data';
 import { HomeClientWrapper } from '@/components/HomeClientWrapper';
 import { constructMetadata, getFaqJsonLd } from '@/lib/seo';
 import { 
@@ -48,9 +48,20 @@ const HOMEPAGE_FAQS = [
 ];
 
 export default function HomePage() {
-  const categories = getAllCategories();
+  const fullCategories = getAllCategories();
   const featuredLinks = getFeaturedResources(8);
   const allFlatLinks = getAllResources();
+  const recentLinks = getRecentlyAddedResources(30);
+  const totalResourcesCount = allFlatLinks.length;
+  const lightweightCategories = fullCategories.map((cat) => ({
+    ...cat,
+    itemCount: cat.subcategories.reduce((sum, s) => sum + s.items.length, 0),
+    subcategories: cat.subcategories.slice(0, 4).map((s) => ({
+      ...s,
+      itemCount: s.items.length,
+      items: [],
+    })),
+  }));
   const faqJsonLd = getFaqJsonLd(HOMEPAGE_FAQS);
 
   return (
@@ -62,9 +73,10 @@ export default function HomePage() {
 
       {/* Interactive Hero, Picks, Categories & Tags */}
       <HomeClientWrapper
-        categories={categories}
+        categories={lightweightCategories}
         featuredLinks={featuredLinks}
-        allFlatLinks={allFlatLinks}
+        allFlatLinks={recentLinks}
+        totalResourcesCount={totalResourcesCount}
       />
 
       {/* Authoritative Directory Guide & Online Privacy Protocol (Avoids Thin Content) */}

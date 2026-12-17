@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Category, LinkItem } from '../types/fmhy';
-import { POPULAR_TAGS } from '../data/fmhyData';
 import { 
   Search, 
   X, 
@@ -12,10 +11,26 @@ import {
   Check, 
   History, 
   Tag,
-  Flame
+  Flame,
+  Loader2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTheme } from '../context/ThemeContext';
+
+const POPULAR_TAGS = [
+  'Open Source',
+  'Adblocker',
+  'No Reg',
+  'Streaming',
+  '1080p',
+  'Privacy',
+  'VPN',
+  'AI',
+  'FOSS',
+  'Anime',
+  'Emulator',
+  'Cloud',
+];
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -37,6 +52,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   const { config } = useTheme();
   const [query, setQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [searching, setSearching] = useState(false);
+  const [apiResults, setApiResults] = useState<LinkItem[]>([]);
   const [history, setHistory] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('fmhy_search_history');
@@ -85,28 +102,54 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const allItems: { item: LinkItem; categoryName: string; categoryObj: Category }[] = [];
-  categories.forEach((cat) => {
-    cat.subcategories.forEach((sub) => {
-      sub.items.forEach((item) => {
-        allItems.push({ item, categoryName: cat.name, categoryObj: cat });
-      });
-    });
-  });
+  // Debounced server-side search via /api/resources
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!isOpen || !trimmed) {
+      setApiResults([]);
+      setSearching(false);
+      return;
+    }
 
-  const searchResults = query.trim()
-    ? allItems.filter(({ item, categoryName }) => {
-        const q = query.toLowerCase();
-        return (
-          item.title.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q) ||
-          item.tags.some((t) => t.toLowerCase().includes(q)) ||
-          categoryName.toLowerCase().includes(q) ||
-          item.subcategory.toLowerCase().includes(q) ||
-          item.url.toLowerCase().includes(q)
-        );
-      }).slice(0, 25)
-    : [];
+    let isMounted = true;
+    setSearching(true);
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/resources?q=${encodeURIComponent(trimmed)}&limit=25`);
+        if (res.ok && isMounted) {
+          const data = await res.json();
+          setApiResults(Array.isArray(data?.resources) ? data.resources : []);
+        }
+      } catch {
+        if (isMounted) setApiResults([]);
+      } finally {
+        if (isMounted) setSearching(false);
+      }
+    }, 180);
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, [query, isOpen]);
+
+  const categoryMap = new Map(categories.map((c) => [c.id, c]));
+  const searchResults = apiResults.map((item) => {
+    const matchedCat =
+      categoryMap.get(item.category) ||
+      categories.find((c) => c.slug === item.category || c.name.toLowerCase() === (item.category || '').toLowerCase());
+    return {
+      item,
+      categoryName: matchedCat?.name || item.category,
+      categoryObj: matchedCat || {
+        id: item.category,
+        name: item.category,
+        slug: item.category,
+        description: '',
+        subcategories: [],
+      },
+    };
+  });
 
   if (!isOpen) return null;
 
@@ -211,11 +254,20 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             {/* Results List */}
             {query.trim() && (
               <div className="space-y-2">
-                <div className="text-xs font-mono text-slate-500 dark:text-zinc-400 mb-2">
-                  Found <span className={`${config.textAccent} font-bold`}>{searchResults.length}</span> matching sources for "{query}"
+                <div className="text-xs font-mono text-slate-500 dark:text-zinc-400 mb-2 flex items-center gap-2">
+                  {searching ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-500" />
+                      <span>Searching directory for "{query}"...</span>
+                    </>
+                  ) : (
+                    <span>
+                      Found <span className={`${config.textAccent} font-bold`}>{searchResults.length}</span> matching sources for "{query}"
+                    </span>
+                  )}
                 </div>
 
-                {searchResults.length === 0 ? (
+                {!searching && searchResults.length === 0 ? (
                   <div className="text-center py-8 text-slate-500 dark:text-zinc-400">
                     <p className="text-sm">No curated resources found matching "{query}".</p>
                     <p className="text-xs text-slate-400 dark:text-zinc-500 mt-1">Try searching for broader keywords like 'adblock', 'vpn', 'streaming', 'foss'.</p>
@@ -229,8 +281,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         key={item.id}
                         onClick={() => {
                           addHistoryItem(query);
-                          onSelectCategory(categoryObj, item.subcategory);
                           onClose();
+                          window.location.href = `/resource/${item.id}`;
                         }}
                         className={`p-3 rounded-xl transition-all cursor-pointer group flex items-start justify-between gap-3 shadow-xs border ${
                           isRec

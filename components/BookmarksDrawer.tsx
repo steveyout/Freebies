@@ -10,7 +10,8 @@ import {
   Check, 
   Download, 
   Upload, 
-  Star 
+  Star,
+  Share2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTheme } from '../context/ThemeContext';
@@ -72,6 +73,14 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
       }
     };
     reader.readAsText(file);
+  };
+
+  const handleShareList = () => {
+    if (bookmarkedItems.length === 0) return;
+    const ids = bookmarkedItems.map((i) => i.id).filter(Boolean).slice(0, 100);
+    const shareUrl = `${window.location.origin}/explore?bookmarks=${encodeURIComponent(ids.join(','))}`;
+    navigator.clipboard.writeText(shareUrl);
+    showToast(`Copied shareable link for ${ids.length} bookmark(s)!`, 'success');
   };
 
   if (!isOpen) return null;
@@ -180,6 +189,15 @@ export const BookmarksDrawer: React.FC<BookmarksDrawerProps> = ({
                     className="hidden"
                   />
                 </label>
+
+                <button
+                  onClick={handleShareList}
+                  className="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-medium flex items-center gap-1.5 border border-amber-500/30 cursor-pointer"
+                  title="Copy shareable bookmark list URL"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Share</span>
+                </button>
               </div>
 
               <button

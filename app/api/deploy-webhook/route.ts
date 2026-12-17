@@ -55,8 +55,8 @@ export async function POST(req: NextRequest) {
       echo "=== Deploy finished at $(date -u) ==="
     `;
 
-    // Run detached under flock so concurrent triggers serialize and pm2 restart does not kill the script
-    const child = spawn('flock', ['-n', '/tmp/freebies-deploy.lock', 'bash', '-c', script], {
+    // Run detached under blocking flock so back-to-back merges queue sequentially and pm2 restart does not kill the script
+    const child = spawn('flock', ['/tmp/freebies-deploy.lock', 'bash', '-c', script], {
       cwd: '/home/steveyout/streaming/freebies',
       detached: true,
       stdio: 'ignore',

@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Category, LinkItem } from '../types/fmhy';
-import { FMHY_CATEGORIES } from '../data/fmhyData';
+import { LinkItem } from '../types/fmhy';
 
 export type PollingIntervalOption = 30 | 60 | 120 | 300 | 0; // seconds, 0 = manual only
 

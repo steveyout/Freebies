@@ -1,5 +1,7 @@
 import { initDb, Resource } from './models';
 import { getAllResources } from '../lib/data';
+import { normalizeResourceUrl } from '../lib/urlUtils';
+import { notifyDiscordNewResource } from '../lib/discordWebhook';
 
 export async function syncResourcesToDatabase() {
   console.log('🔄 Starting safe production resource synchronization...');
@@ -25,21 +27,24 @@ export async function syncResourcesToDatabase() {
   const existingByUrl = new Map<string, Resource>();
   for (const res of existingResources) {
     existingById.set(res.id, res);
-    if (res.url) {
-      existingByUrl.set(res.url.toLowerCase(), res);
+    const norm = normalizeResourceUrl(res.url);
+    if (norm) {
+      existingByUrl.set(norm, res);
     }
   }
 
   let createdCount = 0;
   let updatedCount = 0;
   const toCreate: any[] = [];
+  const seenBatchUrls = new Set<string>();
   const today = new Date().toISOString().slice(0, 10);
 
   for (const item of flatResources) {
     try {
+      const normUrl = normalizeResourceUrl(item.url);
       const existing =
         existingById.get(item.id) ||
-        (item.url ? existingByUrl.get(item.url.toLowerCase()) : undefined);
+        (normUrl ? existingByUrl.get(normUrl) : undefined);
 
       if (existing) {
         // Safe merge: only update if not already synced recently, preserving votes, comments, stars, and DB-only resources
@@ -49,7 +54,8 @@ export async function syncResourcesToDatabase() {
           await existing.update({ isStarred: nextStarred });
           updatedCount++;
         }
-      } else {
+      } else if (!normUrl || !seenBatchUrls.has(normUrl)) {
+        if (normUrl) seenBatchUrls.add(normUrl);
         toCreate.push({
           id: item.id,
           title: item.title.slice(0, 255),
@@ -85,6 +91,12 @@ export async function syncResourcesToDatabase() {
       createdCount += chunk.length;
     } catch (err) {
       console.error(`⚠️ Failed to bulkCreate chunk at index ${i}:`, err);
+    }
+  }
+
+  if (createdCount > 0 && toCreate.length <= 5) {
+    for (const item of toCreate) {
+      await notifyDiscordNewResource(item);
     }
   }
 

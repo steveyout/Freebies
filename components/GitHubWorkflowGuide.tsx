@@ -35,12 +35,13 @@ export const GitHubWorkflowGuide: React.FC<GitHubWorkflowGuideProps> = ({
   const [copied, setCopied] = useState(false);
 
   // Generate simulated raw Markdown file representation for the selected category
-  const generateCategoryMarkdown = (cat: Category) => {
+  const generateCategoryMarkdown = (cat?: Category) => {
+    if (!cat) return '';
     let md = `# ${cat.name}\n\n${cat.description}\n\n`;
-    cat.subcategories.forEach((sub) => {
+    (cat.subcategories || []).forEach((sub) => {
       md += `## ${sub.name}\n${sub.description || ''}\n\n`;
-      sub.items.forEach((item) => {
-        md += `- [**${item.title}**](${item.url}) - ${item.description} \`${item.safetyRating}\` ${item.tags.map((t) => `#${t}`).join(' ')}\n`;
+      (sub.items || []).forEach((item) => {
+        md += `- [**${item.title}**](${item.url}) - ${item.description} \`${item.safetyRating}\` ${(item.tags || []).map((t) => `#${t}`).join(' ')}\n`;
       });
       md += `\n`;
     });

@@ -42,14 +42,35 @@ export async function generateStaticParams() {
 }
 
 async function findResourceItem(resourceId: string): Promise<{ item: LinkItem; category: Category; subcategory?: SubCategory } | undefined> {
-  // 1. Try local memory / markdown data first
   const localResult = getResourceById(resourceId);
-  if (localResult) return localResult;
 
-  // 2. Query database for dynamically approved resources (e.g. approved submissions like arcmira)
   try {
     await initDb();
-    const dbResource = await Resource.findByPk(resourceId);
+    let dbResource = await Resource.findByPk(resourceId);
+    if (!dbResource && localResult?.item?.url) {
+      dbResource = await Resource.findOne({ where: { url: localResult.item.url } });
+    }
+
+    if (localResult) {
+      if (!dbResource) return localResult;
+      return {
+        ...localResult,
+        item: {
+          ...localResult.item,
+          title: dbResource.title || localResult.item.title,
+          description: dbResource.description || localResult.item.description,
+          safetyRating: (dbResource.safetyRating as any) || localResult.item.safetyRating,
+          badge: dbResource.badge || localResult.item.badge,
+          score: dbResource.score ?? localResult.item.score,
+          upvotesCount: dbResource.upvotesCount ?? localResult.item.upvotesCount,
+          downvotesCount: dbResource.downvotesCount ?? localResult.item.downvotesCount,
+          isStarred: Boolean(dbResource.isStarred || localResult.item.isStarred),
+          isSuperStarred: Boolean(dbResource.isSuperStarred),
+          isOpenSource: Boolean(dbResource.isOpenSource || localResult.item.isOpenSource),
+        },
+      };
+    }
+
     if (dbResource) {
       const cat = getCategoryBySlug(dbResource.category) || {
         id: dbResource.category,
@@ -73,6 +94,7 @@ async function findResourceItem(resourceId: string): Promise<{ item: LinkItem; c
         upvotesCount: dbResource.upvotesCount ?? 0,
         downvotesCount: dbResource.downvotesCount ?? 0,
         isStarred: Boolean(dbResource.isStarred),
+        isSuperStarred: Boolean(dbResource.isSuperStarred),
         isOpenSource: Boolean(dbResource.isOpenSource),
         isNoAds: Boolean(dbResource.isNoAds),
         isNoReg: Boolean(dbResource.isNoReg),
@@ -92,6 +114,7 @@ async function findResourceItem(resourceId: string): Promise<{ item: LinkItem; c
     }
   } catch (err) {
     console.warn(`Could not query database for resource ${resourceId}:`, err);
+    if (localResult) return localResult;
   }
 
   return undefined;
@@ -201,6 +224,11 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
                   {subcategory.name}
                 </span>
               )}
+              {item.isSuperStarred && (
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30">
+                  👑 Super Star
+                </span>
+              )}
               {item.badge && (
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                   {item.badge}
@@ -211,11 +239,26 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
                   Open Source
                 </span>
               )}
+              {typeof item.score === 'number' && (
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                  Score: {item.score > 0 ? `+${item.score}` : item.score}
+                </span>
+              )}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              {item.title}
-            </h1>
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`}
+                alt={`${item.title} icon`}
+                width={36}
+                height={36}
+                className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 object-contain p-1 shrink-0"
+              />
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                {item.title}
+              </h1>
+            </div>
 
             <p className="text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
               {item.description}

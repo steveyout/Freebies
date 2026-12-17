@@ -3,6 +3,8 @@ import { Submission, Resource, AuditLog, initDb } from '@/db/models';
 import { getAuthenticatedAdmin } from '@/lib/auth';
 import { broadcastSocketEvent } from '@/lib/socketBroadcaster';
 import { appendResourceToMarkdown } from '@/lib/markdownSync';
+import { normalizeResourceUrl } from '@/lib/urlUtils';
+import { notifyDiscordNewResource } from '@/lib/discordWebhook';
 
 export async function POST(
   req: NextRequest,
@@ -24,6 +26,19 @@ export async function POST(
 
     if (submission.status === 'approved') {
       return NextResponse.json({ error: 'This submission is already approved' }, { status: 400 });
+    }
+
+    // Check normalized URL to prevent duplicate entries in DB
+    const normUrl = normalizeResourceUrl(submission.url);
+    if (normUrl) {
+      const existingRows = await Resource.findAll({ attributes: ['id', 'title', 'url'] });
+      const duplicate = existingRows.find((r) => normalizeResourceUrl(r.url) === normUrl);
+      if (duplicate) {
+        return NextResponse.json(
+          { error: `A resource with this URL is already listed as "${duplicate.title}" (${duplicate.id})` },
+          { status: 409 }
+        );
+      }
     }
 
     // Generate safe unique resource ID
@@ -93,6 +108,7 @@ export async function POST(
       title: submission.title,
     });
     broadcastSocketEvent('resource_created', newResource);
+    void notifyDiscordNewResource(newResource);
 
     return NextResponse.json({
       success: true,

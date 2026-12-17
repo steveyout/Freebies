@@ -3,6 +3,8 @@ import { Op } from 'sequelize';
 import { Resource, AuditLog, initDb } from '@/db/models';
 import { getAuthenticatedAdmin } from '@/lib/auth';
 import { broadcastSocketEvent } from '@/lib/socketBroadcaster';
+import { normalizeResourceUrl } from '@/lib/urlUtils';
+import { notifyDiscordNewResource } from '@/lib/discordWebhook';
 
 export async function GET(req: NextRequest) {
   try {
@@ -107,6 +109,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'A resource with this ID already exists' }, { status: 409 });
     }
 
+    const normUrl = normalizeResourceUrl(url);
+    if (normUrl) {
+      const allUrls = await Resource.findAll({ attributes: ['id', 'title', 'url'] });
+      const urlDup = allUrls.find((r) => normalizeResourceUrl(r.url) === normUrl);
+      if (urlDup) {
+        return NextResponse.json(
+          { error: `A resource with this URL already exists ("${urlDup.title}")` },
+          { status: 409 }
+        );
+      }
+    }
+
     const newResource = await Resource.create({
       id: generatedId,
       title,
@@ -138,6 +152,7 @@ export async function POST(req: NextRequest) {
     });
 
     broadcastSocketEvent('resource_created', newResource);
+    void notifyDiscordNewResource(newResource);
 
     return NextResponse.json({ success: true, resource: newResource }, { status: 201 });
   } catch (err: any) {
