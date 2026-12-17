@@ -248,15 +248,62 @@ export function getCategoryEditorial(slug: string, name: string): CategoryEditor
 
 // Master Category & Resource Loader with Markdown & JSON Merging
 export function getAllCategories(): Category[] {
-  // Use parsed JSON categories as the dynamic baseline
+  // Use parsed JSON categories as the dynamic baseline, then merge FMHY_CATEGORIES (data/fmhyData.ts)
+  // so PRs adding entries to either categories.json or fmhyData.ts are both included.
   const baseCategories: Category[] = (categoriesJson && Array.isArray(categoriesJson) && categoriesJson.length > 0)
     ? (categoriesJson as unknown as Category[])
     : FMHY_CATEGORIES;
 
+  const normalizeUrl = (u?: string) => (u ? u.trim().replace(/\/+$/, '').toLowerCase() : '');
+  const fmhyCatMap = new Map(FMHY_CATEGORIES.map((c) => [c.id, c]));
+
   return baseCategories.map((cat) => {
     const mdFilename = `${cat.id}.md`;
     const mdFile = DEFAULT_MARKDOWN_FILES[mdFilename];
-    let baseSubcategories = [...(cat.subcategories || [])];
+    let baseSubcategories = (cat.subcategories || []).map((s) => ({
+      ...s,
+      items: [...(s.items || [])],
+    }));
+
+    // Merge any items from FMHY_CATEGORIES (data/fmhyData.ts) not already present in categories.json
+    const fmhyCat = fmhyCatMap.get(cat.id);
+    if (fmhyCat) {
+      const existingIds = new Set<string>();
+      const existingUrls = new Set<string>();
+      for (const s of baseSubcategories) {
+        for (const it of s.items) {
+          existingIds.add(it.id);
+          const norm = normalizeUrl(it.url);
+          if (norm) existingUrls.add(norm);
+        }
+      }
+
+      for (const fmhySub of fmhyCat.subcategories || []) {
+        const missingItems = (fmhySub.items || []).filter((it) => {
+          const norm = normalizeUrl(it.url);
+          return !existingIds.has(it.id) && (!norm || !existingUrls.has(norm));
+        });
+        if (missingItems.length === 0) continue;
+
+        const targetIdx = baseSubcategories.findIndex(
+          (s) => s.id === fmhySub.id || s.name.toLowerCase() === fmhySub.name.toLowerCase()
+        );
+        if (targetIdx >= 0) {
+          baseSubcategories[targetIdx] = {
+            ...baseSubcategories[targetIdx],
+            items: [...missingItems, ...baseSubcategories[targetIdx].items],
+          };
+        } else {
+          baseSubcategories.push({ ...fmhySub, items: missingItems });
+        }
+
+        missingItems.forEach((it) => {
+          existingIds.add(it.id);
+          const norm = normalizeUrl(it.url);
+          if (norm) existingUrls.add(norm);
+        });
+      }
+    }
 
     if (mdFile && mdFile.content) {
       const parsedSubs = parseMarkdownToCategories(cat.id, cat.name, mdFile.content);
