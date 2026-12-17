@@ -613,6 +613,22 @@ export const FMHY_CATEGORIES: Category[] = [
             badge: '📚 Mega List',
             lastVerified: '2026-07',
             githubFile: 'src/data/categories/dev.md'
+          },
+          {
+            id: 'health-vietnam',
+            title: 'Health Vietnam (Medical API, Remote MCP & Clinical Calculators)',
+            url: 'https://github.com/healthvietnam/healthvietnam.com',
+            description: 'Zero-auth OpenAPI 3.1 REST API, Streamable HTTP Remote MCP server (https://healthvietnam.com/mcp), 5 SKILL.md agent skills, 16 browser-private clinical calculators, and a 15-language CC BY 4.0 health directory.',
+            category: 'dev-tools',
+            subcategory: 'hosting-db',
+            tags: ['API', 'MCP', 'Healthcare', 'No Login', 'CC BY 4.0'],
+            isOpenSource: false,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-16',
+            addedBy: 'pluginmd',
+            githubFile: 'src/data/categories/dev.md'
           }
         ]
       },
