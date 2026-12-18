@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { LinkItem } from '@/types/fmhy';
+import { LinkItem } from '@/types/directory';
 
 export const SITE_CONFIG = {
   name: 'freebies',

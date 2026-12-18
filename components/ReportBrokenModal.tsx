@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { reportBrokenLink } from '../utils/linkHealth';
 import { 
   AlertTriangle, 

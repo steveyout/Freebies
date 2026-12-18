@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Category } from '../types/fmhy';
+import { Category } from '../types/directory';
 import { 
   Github, 
   X, 

@@ -1,6 +1,6 @@
 import { MarkdownFile, DEFAULT_MARKDOWN_FILES } from '../data/markdownData';
 
-const LOCAL_STORAGE_KEY = 'fmhy_custom_markdown_files_v1';
+const LOCAL_STORAGE_KEY = 'freebies_custom_markdown_files_v1';
 
 export function getStoredMarkdownFiles(): Record<string, MarkdownFile> {
   if (typeof window === 'undefined') return DEFAULT_MARKDOWN_FILES;

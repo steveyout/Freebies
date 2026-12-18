@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { Sparkles, ExternalLink, Calendar, User, Copy, Check } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useSocket } from '../hooks/useSocket';

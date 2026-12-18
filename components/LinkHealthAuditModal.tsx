@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Category, LinkItem } from '../types/fmhy';
+import { Category, LinkItem } from '../types/directory';
 import { 
   getLinkHealthMap, 
   getBrokenReports, 

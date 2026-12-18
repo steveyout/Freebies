@@ -1,6 +1,6 @@
-# Contributing to RedDirectory (FMHY Hub) 🚀
+# Contributing to Freebies Directory 🚀
 
-Thank you for taking the time to contribute! **RedDirectory** is a community-curated, high-density directory of free software, privacy tools, streaming resources, gaming archives, educational content, and developer platforms.
+Thank you for taking the time to contribute! **Freebies Directory** is a community-curated, high-density directory of free software, privacy tools, streaming resources, gaming archives, educational content, and developer platforms.
 
 Whether you're fixing a broken link, suggesting a new tool, or improving descriptions, every contribution helps keep this index clean, safe, and up to date.
 
@@ -33,7 +33,7 @@ Before submitting a new resource, please make sure it satisfies our safety and q
 
 ### Option A: Via Web Directory Interface (Beginner-Friendly)
 
-1. Open the **RedDirectory Web App**.
+1. Open the **Freebies Directory Web App**.
 2. Click the **GitHub PR** or **Contribute Link** button in the top navigation header.
 3. Fill out the interactive submission form:
    - Resource Title (e.g., `uBlock Origin`)
@@ -59,7 +59,7 @@ Before submitting a new resource, please make sure it satisfies our safety and q
    ```
 
 3. **Edit Category Data**:
-   Navigate to `src/data/fmhyData.ts` (or the relevant markdown/json file) and append your resource entry to the corresponding `items` array.
+   Navigate to `data/freebiesData.ts` (or the relevant markdown/json file) and append your resource entry to the corresponding `items` array.
 
 4. **Commit & Push**:
    ```bash
@@ -123,4 +123,4 @@ We strive to create a welcoming, collaborative community. Please adhere to these
 - Double-check links before submitting to verify they are active and secure.
 - Maintainers review pull requests on a daily basis.
 
-Thank you for contributing to **RedDirectory**! Happy indexing! 🎉
+Thank you for contributing to **Freebies Directory**! Happy indexing! 🎉

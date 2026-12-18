@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSavedCategories, saveCategories } from '@/lib/markdownSync';
 import { getAuthenticatedAdmin } from '@/lib/auth';
-import { Category } from '@/types/fmhy';
+import { Category } from '@/types/directory';
 
 export async function GET() {
   try {

@@ -1,6 +1,6 @@
-# 🚀 FMHY Repository Directory (`data/`)
+# 🚀 Freebies Repository Directory (`data/`)
 
-Welcome to the **FMHY Markdown Directory**. This directory contains the Markdown files for each major section of the FMHY Index.
+Welcome to the **Freebies Markdown Directory**. This directory contains the Markdown files for each major section of the Freebies Index.
 
 ## 📂 Repository Markdown Structure
 
@@ -23,4 +23,4 @@ To add a new site (for example, a movie or TV streaming site):
 > [!YOURSITE] **Featured Streaming Site**
 > **YourSite** ([https://yoursite.com](https://yoursite.com)) offers 1080p movies with no ads.
 ```
-4. Save the file or submit a pull request! The FMHY web application automatically parses Markdown files and updates the interactive UI cards and search index instantly.
+4. Save the file or submit a pull request! The Freebies web application automatically parses Markdown files and updates the interactive UI cards and search index instantly.

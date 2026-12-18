@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { Award, Github, GitPullRequest } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 

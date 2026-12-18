@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { 
   X, 
   Trash2, 

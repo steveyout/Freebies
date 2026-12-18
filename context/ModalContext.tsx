@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { Category, LinkItem } from '@/types/fmhy';
+import { Category, LinkItem } from '@/types/directory';
 import { SearchModal } from '@/components/SearchModal';
 import { ContributeModal } from '@/components/ContributeModal';
 import { GitHubWorkflowGuide } from '@/components/GitHubWorkflowGuide';
@@ -77,7 +77,7 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       items.forEach((i) => map.set(i.id, i));
       const updated = Array.from(map.values());
       try {
-        localStorage.setItem('fmhy_bookmarks', JSON.stringify(updated));
+        localStorage.setItem('freebies_bookmarks', JSON.stringify(updated));
       } catch {
         // ignore
       }
@@ -87,7 +87,7 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('fmhy_bookmarks');
+      const saved = localStorage.getItem('freebies_bookmarks');
       if (saved) {
         setBookmarkedItems(JSON.parse(saved));
       }
@@ -142,7 +142,7 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         showToast(`Bookmarked "${item.title}"`, 'success', 2500, 'bookmark');
       }
       try {
-        localStorage.setItem('fmhy_bookmarks', JSON.stringify(updated));
+        localStorage.setItem('freebies_bookmarks', JSON.stringify(updated));
       } catch {
         // ignore
       }
@@ -153,7 +153,7 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const clearAllBookmarks = () => {
     setBookmarkedItems([]);
     try {
-      localStorage.removeItem('fmhy_bookmarks');
+      localStorage.removeItem('freebies_bookmarks');
     } catch {
       // ignore
     }
@@ -208,9 +208,9 @@ export const ModalProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const handleAddLocalContribution = (newItem: LinkItem) => {
     try {
-      const saved = localStorage.getItem('fmhy_user_contribs');
+      const saved = localStorage.getItem('freebies_user_contribs');
       const prev = saved ? JSON.parse(saved) : [];
-      localStorage.setItem('fmhy_user_contribs', JSON.stringify([newItem, ...prev]));
+      localStorage.setItem('freebies_user_contribs', JSON.stringify([newItem, ...prev]));
     } catch {
       // ignore
     }

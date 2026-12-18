@@ -20,7 +20,7 @@ import {
   Zap,
   Tag
 } from 'lucide-react';
-import { Category } from '../types/fmhy';
+import { Category } from '../types/directory';
 
 interface SeoHeadManagerProps {
   activeCategory?: Category;
@@ -274,7 +274,7 @@ export const SeoHeadManager: React.FC<SeoHeadManagerProps> = ({
     setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', pageTitle);
 
     // Schema.org Structured Data Graph
-    const jsonLdId = 'fmhy-jsonld-schema';
+    const jsonLdId = 'freebies-jsonld-schema';
     let scriptTag = document.getElementById(jsonLdId) as HTMLScriptElement | null;
     if (!scriptTag) {
       scriptTag = document.createElement('script');

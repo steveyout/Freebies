@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { BEGINNER_STEPS } from '../data/fmhyData';
+import { BEGINNER_STEPS } from '../data/freebiesData';
 import { 
   ShieldCheck, 
   X, 

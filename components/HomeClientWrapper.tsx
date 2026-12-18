@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Category, LinkItem } from '@/types/fmhy';
+import { Category, LinkItem } from '@/types/directory';
 import { useModal } from '@/context/ModalContext';
 import { RecommendedSection } from '@/components/RecommendedSection';
 import { RecentlyAddedSection } from '@/components/RecentlyAddedSection';

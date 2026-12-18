@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 
 export type PollingIntervalOption = 30 | 60 | 120 | 300 | 0; // seconds, 0 = manual only
 
@@ -16,9 +16,9 @@ export interface GitHubSyncState {
   error: string | null;
 }
 
-const STORAGE_KEY_SYNC_PR_ITEMS = 'fmhy_github_remote_pr_items';
-const STORAGE_KEY_POLL_INTERVAL = 'fmhy_poll_interval';
-const STORAGE_KEY_POLL_ENABLED = 'fmhy_poll_enabled';
+const STORAGE_KEY_SYNC_PR_ITEMS = 'freebies_github_remote_pr_items';
+const STORAGE_KEY_POLL_INTERVAL = 'freebies_poll_interval';
+const STORAGE_KEY_POLL_ENABLED = 'freebies_poll_enabled';
 
 export const useGitHubDataPoller = (
   onNewUpdatesDetected?: (count: number, newItems: LinkItem[]) => void

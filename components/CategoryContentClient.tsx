@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Category, SubCategory, LinkItem } from '@/types/fmhy';
+import { Category, SubCategory, LinkItem } from '@/types/directory';
 import { LinkCard } from '@/components/LinkCard';
 import { LinkCardSkeleton } from '@/components/LinkCardSkeleton';
 import { QuickFilters } from '@/components/QuickFilters';

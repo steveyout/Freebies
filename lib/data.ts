@@ -1,5 +1,5 @@
-import { Category, SubCategory, LinkItem } from '@/types/fmhy';
-import { FMHY_CATEGORIES, HOME_CATEGORY } from '@/data/fmhyData';
+import { Category, SubCategory, LinkItem } from '@/types/directory';
+import { FREEBIES_CATEGORIES, HOME_CATEGORY } from '@/data/freebiesData';
 import { DEFAULT_MARKDOWN_FILES } from '@/data/markdownData';
 import { parseMarkdownToCategories } from '@/utils/markdownParser';
 import categoriesJson from '@/data/categories.json';
@@ -248,14 +248,14 @@ export function getCategoryEditorial(slug: string, name: string): CategoryEditor
 
 // Master Category & Resource Loader with Markdown & JSON Merging
 export function getAllCategories(): Category[] {
-  // Use parsed JSON categories as the dynamic baseline, then merge FMHY_CATEGORIES (data/fmhyData.ts)
-  // so PRs adding entries to either categories.json or fmhyData.ts are both included.
+  // Use parsed JSON categories as the dynamic baseline, then merge FREEBIES_CATEGORIES (data/freebiesData.ts)
+  // so PRs adding entries to either categories.json or freebiesData.ts are both included.
   const baseCategories: Category[] = (categoriesJson && Array.isArray(categoriesJson) && categoriesJson.length > 0)
     ? (categoriesJson as unknown as Category[])
-    : FMHY_CATEGORIES;
+    : FREEBIES_CATEGORIES;
 
   const normalizeUrl = (u?: string) => (u ? u.trim().replace(/\/+$/, '').toLowerCase() : '');
-  const fmhyCatMap = new Map(FMHY_CATEGORIES.map((c) => [c.id, c]));
+  const freebiesCatMap = new Map(FREEBIES_CATEGORIES.map((c) => [c.id, c]));
 
   return baseCategories.map((cat) => {
     const mdFilename = `${cat.id}.md`;
@@ -265,9 +265,9 @@ export function getAllCategories(): Category[] {
       items: [...(s.items || [])],
     }));
 
-    // Merge any items from FMHY_CATEGORIES (data/fmhyData.ts) not already present in categories.json
-    const fmhyCat = fmhyCatMap.get(cat.id);
-    if (fmhyCat) {
+    // Merge any items from FREEBIES_CATEGORIES (data/freebiesData.ts) not already present in categories.json
+    const freebiesCat = freebiesCatMap.get(cat.id);
+    if (freebiesCat) {
       const existingIds = new Set<string>();
       const existingUrls = new Set<string>();
       for (const s of baseSubcategories) {
@@ -278,15 +278,15 @@ export function getAllCategories(): Category[] {
         }
       }
 
-      for (const fmhySub of fmhyCat.subcategories || []) {
-        const missingItems = (fmhySub.items || []).filter((it) => {
+      for (const freebiesSub of freebiesCat.subcategories || []) {
+        const missingItems = (freebiesSub.items || []).filter((it) => {
           const norm = normalizeUrl(it.url);
           return !existingIds.has(it.id) && (!norm || !existingUrls.has(norm));
         });
         if (missingItems.length === 0) continue;
 
         const targetIdx = baseSubcategories.findIndex(
-          (s) => s.id === fmhySub.id || s.name.toLowerCase() === fmhySub.name.toLowerCase()
+          (s) => s.id === freebiesSub.id || s.name.toLowerCase() === freebiesSub.name.toLowerCase()
         );
         if (targetIdx >= 0) {
           baseSubcategories[targetIdx] = {
@@ -294,7 +294,7 @@ export function getAllCategories(): Category[] {
             items: [...missingItems, ...baseSubcategories[targetIdx].items],
           };
         } else {
-          baseSubcategories.push({ ...fmhySub, items: missingItems });
+          baseSubcategories.push({ ...freebiesSub, items: missingItems });
         }
 
         missingItems.forEach((it) => {

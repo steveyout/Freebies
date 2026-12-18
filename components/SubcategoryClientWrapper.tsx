@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState, useEffect, useRef } from 'react';
-import { SubCategory, LinkItem } from '@/types/fmhy';
+import { SubCategory, LinkItem } from '@/types/directory';
 import { LinkCard } from '@/components/LinkCard';
 import { LinkCardSkeleton } from '@/components/LinkCardSkeleton';
 import { useModal } from '@/context/ModalContext';

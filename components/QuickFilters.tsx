@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { SearchFilterState } from '../types/fmhy';
+import { SearchFilterState } from '../types/directory';
 import { 
   Star, 
   Code, 

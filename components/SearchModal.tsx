@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Category, LinkItem } from '../types/fmhy';
+import { Category, LinkItem } from '../types/directory';
 import { 
   Search, 
   X, 
@@ -56,7 +56,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   const [apiResults, setApiResults] = useState<LinkItem[]>([]);
   const [history, setHistory] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem('fmhy_search_history');
+      const saved = localStorage.getItem('freebies_search_history');
       return saved ? JSON.parse(saved) : ['uBlock Origin', 'Proton VPN', 'Stremio', 'F-Droid'];
     } catch {
       return ['uBlock Origin', 'Proton VPN', 'Stremio', 'F-Droid'];
@@ -89,7 +89,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     const updated = [clean, ...history.filter((h) => h.toLowerCase() !== clean.toLowerCase())].slice(0, 6);
     setHistory(updated);
     try {
-      localStorage.setItem('fmhy_search_history', JSON.stringify(updated));
+      localStorage.setItem('freebies_search_history', JSON.stringify(updated));
     } catch {
       // ignore
     }

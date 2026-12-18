@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { Tag, TrendingUp, X, Search, Sparkles, Filter, Hash } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { Category, LinkItem, SafetyRating } from '../types/fmhy';
+import { Category, LinkItem, SafetyRating } from '../types/directory';
 import { 
   GitPullRequest, 
   X, 

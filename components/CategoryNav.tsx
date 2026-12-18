@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { Category } from '../types/fmhy';
+import { Category } from '../types/directory';
 import { Flame, ChevronDown, ChevronsDown, ChevronsUp, EyeOff, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getCategoryIcon } from '../utils/categoryIcons';
 import { useTheme } from '../context/ThemeContext';

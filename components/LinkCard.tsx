@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { 
   ExternalLink, 
   Copy, 

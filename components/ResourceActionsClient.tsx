@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { LinkItem } from '@/types/fmhy';
+import { LinkItem } from '@/types/directory';
 import { useModal } from '@/context/ModalContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useToast } from '@/context/ToastContext';

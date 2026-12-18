@@ -16,7 +16,7 @@ import {
   getSoftwareApplicationJsonLd 
 } from '@/lib/seo';
 import { Resource, initDb } from '@/db/models';
-import { LinkItem, Category, SubCategory } from '@/types/fmhy';
+import { LinkItem, Category, SubCategory } from '@/types/directory';
 import { 
   ChevronRight, 
   ShieldCheck, 

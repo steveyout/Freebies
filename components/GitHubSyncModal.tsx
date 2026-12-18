@@ -11,7 +11,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Category, LinkItem } from '../types/fmhy';
+import { Category, LinkItem } from '../types/directory';
 import { useToast } from '../context/ToastContext';
 import { GitHubSyncState, PollingIntervalOption } from '../hooks/useGitHubDataPoller';
 

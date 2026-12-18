@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { X, Github, ExternalLink, Award, CheckCircle, Calendar, Star } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ContributionHeatmap } from './ContributionHeatmap';

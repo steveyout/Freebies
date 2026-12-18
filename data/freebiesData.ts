@@ -1,4 +1,4 @@
-import { Category } from '../types/fmhy';
+import { Category } from '../types/directory';
 
 export const HOME_CATEGORY: Category = {
   id: 'home',
@@ -10,7 +10,7 @@ export const HOME_CATEGORY: Category = {
   subcategories: []
 };
 
-export const FMHY_CATEGORIES: Category[] = [
+export const FREEBIES_CATEGORIES: Category[] = [
   {
     id: 'adblocking',
     name: 'Adblocking & Privacy',

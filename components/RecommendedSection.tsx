@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { Star, Crown, Sparkles, ExternalLink, Copy, Check, ThumbsUp, Code, Globe, Share2 } from 'lucide-react';
 import { getUserVotes, saveUserVote, getEffectiveRating, UserVote } from '../utils/ratings';
 import { useToast } from '../context/ToastContext';

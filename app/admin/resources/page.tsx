@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { getAllCategories } from '@/lib/data';
-import { Category } from '@/types/fmhy';
+import { Category } from '@/types/directory';
 import { 
   Database, 
   Search, 

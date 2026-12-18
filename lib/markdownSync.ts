@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { Category, LinkItem } from '@/types/fmhy';
+import { Category, LinkItem } from '@/types/directory';
 import { parseMarkdownToCategories } from '@/utils/markdownParser';
 
 const DATA_DIR = path.join(process.cwd(), 'data');

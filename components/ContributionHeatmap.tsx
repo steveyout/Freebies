@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 import { Calendar, Flame, Trophy, Activity, Info, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 

@@ -1,4 +1,4 @@
-import { Category, SubCategory, LinkItem } from '../types/fmhy';
+import { Category, SubCategory, LinkItem } from '../types/directory';
 
 /**
  * Parses raw Markdown content (such as data/streaming.md) into structured SubCategories and LinkItems

@@ -1,4 +1,4 @@
-import { LinkItem } from '../types/fmhy';
+import { LinkItem } from '../types/directory';
 
 export type UserVote = 'up' | 'down' | null;
 
