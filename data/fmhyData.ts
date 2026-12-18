@@ -645,6 +645,22 @@ export const FMHY_CATEGORIES: Category[] = [
             dateAdded: '2026-12-17',
             addedBy: 'Pocketaigc',
             githubFile: 'src/data/categories/dev.md'
+          },
+          {
+            id: 'a7s-analytics',
+            title: 'A7s Analytics (A7s.ai)',
+            url: 'https://a7s.ai/',
+            description: 'Privacy-first web and AI crawler analytics with a free forever tier (no credit card): 5 sites, 100K human pageviews/month (AI crawlers and custom events excluded up to 1M/month each), a <2 KB MIT tracker script, 30-day raw / permanent daily retention, and 100 monthly read-only HTTP Stats API & Remote MCP queries.',
+            category: 'dev-tools',
+            subcategory: 'hosting-db',
+            tags: ['Analytics', 'AI Crawlers', 'MCP', 'API', 'Free Tier'],
+            isOpenSource: false,
+            isNoReg: false,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-18',
+            addedBy: 'liuxiaopai-ai',
+            githubFile: 'src/data/categories/dev.md'
           }
         ]
       },
