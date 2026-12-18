@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { LinkItem } from '../types/fmhy';
-import { Star, Sparkles, ExternalLink, Copy, Check, ThumbsUp, Code, Globe, Share2 } from 'lucide-react';
+import { Star, Crown, Sparkles, ExternalLink, Copy, Check, ThumbsUp, Code, Globe, Share2 } from 'lucide-react';
 import { getUserVotes, saveUserVote, getEffectiveRating, UserVote } from '../utils/ratings';
 import { useToast } from '../context/ToastContext';
 import { useSocket } from '../hooks/useSocket';
@@ -193,22 +193,44 @@ export const RecommendedSection: React.FC<RecommendedSectionProps> = ({
           const isBookmarked = bookmarkedItems.some((b) => b.id === item.id);
           const ratingInfo = getEffectiveRating(item, votes[item.id] || null);
           const userVote = votes[item.id] || null;
+          const isSuper = Boolean(item.isSuperStarred);
+          const isPriorityBadge = Boolean(item.badge && (item.badge.includes('Starred') || item.badge.includes('Priority')));
 
           return (
             <div
               key={item.id}
-              className="group relative bg-gradient-to-b from-amber-50/90 via-white to-amber-50/30 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-950/90 border border-amber-300 dark:border-amber-500/40 p-4 rounded-2xl flex flex-col justify-between transition-all hover:-translate-y-1 recommended-gradient-border recommended-glow-pulse shadow-md overflow-hidden"
+              className={`group relative p-4 rounded-2xl flex flex-col justify-between transition-all hover:-translate-y-1 shadow-md overflow-hidden border ${
+                isSuper
+                  ? 'bg-gradient-to-b from-violet-50/90 via-white to-fuchsia-50/40 dark:from-violet-950/30 dark:via-zinc-900 dark:to-fuchsia-950/20 border-violet-300/80 dark:border-violet-700/60 ring-1 ring-violet-500/20'
+                  : 'bg-gradient-to-b from-amber-50/90 via-white to-amber-50/30 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-950/90 border-amber-300 dark:border-amber-500/40 recommended-gradient-border recommended-glow-pulse'
+              }`}
             >
               <div>
                 {/* Header row */}
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="p-1.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold border border-amber-200 dark:border-amber-500/30 text-[10px] font-mono flex items-center gap-1">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className={`p-1.5 rounded-lg font-bold border text-[10px] font-mono flex items-center gap-1 ${
+                      isSuper
+                        ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-800 dark:text-violet-300 border-violet-200 dark:border-violet-500/30'
+                        : 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/30'
+                    }`}>
                       {item.isOpenSource ? <Code className="w-3 h-3" /> : <Globe className="w-3 h-3" />}
                       <span>{item.subcategory}</span>
                     </span>
 
-                    {item.badge && (
+                    {isSuper ? (
+                      <span className="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-violet-200/80 dark:bg-violet-900/70 text-violet-900 dark:text-violet-200 border border-violet-300 dark:border-violet-600/70 flex items-center gap-1">
+                        <Crown className="w-3 h-3 text-violet-600 dark:text-violet-300" />
+                        <span>Super Star</span>
+                      </span>
+                    ) : (item.isStarred || !item.badge) ? (
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/60 flex items-center gap-1">
+                        <Star className="w-3 h-3 fill-amber-500 text-amber-600 dark:text-amber-300" />
+                        <span>Starred</span>
+                      </span>
+                    ) : null}
+
+                    {item.badge && !(isSuper && isPriorityBadge) && !(item.isStarred && !isSuper && isPriorityBadge) && (
                       <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/60">
                         {item.badge}
                       </span>

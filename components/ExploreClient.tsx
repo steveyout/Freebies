@@ -213,7 +213,7 @@ export const ExploreClient: React.FC<ExploreClientProps> = ({
     }
 
     if (onlyStarred) {
-      list = list.filter((item) => item.isStarred);
+      list = list.filter((item) => item.isStarred && !item.isSuperStarred);
     }
 
     if (onlyOpenSource) {
@@ -399,7 +399,11 @@ export const ExploreClient: React.FC<ExploreClientProps> = ({
             </div>
 
             <button
-              onClick={() => setOnlySuperStarred(!onlySuperStarred)}
+              onClick={() => {
+                const next = !onlySuperStarred;
+                setOnlySuperStarred(next);
+                if (next) setOnlyStarred(false);
+              }}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border transition-colors ${
                 onlySuperStarred
                   ? 'bg-violet-50 dark:bg-violet-950/40 border-violet-400 text-violet-700 dark:text-violet-300 font-semibold'
@@ -411,7 +415,11 @@ export const ExploreClient: React.FC<ExploreClientProps> = ({
             </button>
 
             <button
-              onClick={() => setOnlyStarred(!onlyStarred)}
+              onClick={() => {
+                const next = !onlyStarred;
+                setOnlyStarred(next);
+                if (next) setOnlySuperStarred(false);
+              }}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border transition-colors ${
                 onlyStarred
                   ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-400 text-amber-700 dark:text-amber-300 font-semibold'
@@ -419,7 +427,7 @@ export const ExploreClient: React.FC<ExploreClientProps> = ({
               }`}
             >
               <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-              <span>Priority Stars Only</span>
+              <span>Starred Only</span>
             </button>
 
             <button

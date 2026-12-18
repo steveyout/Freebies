@@ -143,6 +143,8 @@ export const LinkCard: React.FC<LinkCardProps> = ({
 
   const ratingInfo = getEffectiveRating(item, userVote);
   const isSuperStarred = Boolean(item.isSuperStarred);
+  const isRegularStarred = !isSuperStarred && Boolean(item.isStarred);
+  const isPriorityBadge = Boolean(item.badge && (item.badge.includes('Starred') || item.badge.includes('Priority')));
   const isTopRatedOrRecommended = isSuperStarred || item.isStarred || Boolean(item.badge && (item.badge.includes('⭐') || item.badge.includes('🔥') || item.badge.includes('Top') || item.badge.includes('Must Have') || item.badge.includes('Recommended')));
   const isBroken = health.status === 'broken';
   const isDegraded = health.status === 'degraded';
@@ -195,6 +197,8 @@ export const LinkCard: React.FC<LinkCardProps> = ({
         className={`flex items-center justify-between p-3 rounded-xl bg-white dark:bg-zinc-900/40 border transition-all group ${
           isBroken
             ? 'border-rose-300 dark:border-rose-900/60 bg-rose-50/20 dark:bg-rose-950/10'
+            : isSuperStarred
+            ? 'border-violet-400/70 dark:border-violet-500/50 bg-violet-50/40 dark:bg-violet-950/20 shadow-xs ring-1 ring-violet-500/15'
             : isTopRatedOrRecommended 
             ? 'border-amber-400/50 dark:border-amber-500/30 bg-amber-50/30 dark:bg-amber-950/10 shadow-xs recommended-gradient-border recommended-glow-pulse' 
             : 'border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
@@ -241,7 +245,13 @@ export const LinkCard: React.FC<LinkCardProps> = ({
             </span>
           )}
 
-          {item.badge && !isBroken && (
+          {isRegularStarred && !item.badge && !isBroken && (
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 hidden sm:inline-block font-bold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800/60">
+              ⭐ Starred
+            </span>
+          )}
+
+          {item.badge && !isBroken && !(isSuperStarred && isPriorityBadge) && (
             <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 hidden sm:inline-block font-bold ${
               isTopRatedOrRecommended 
                 ? 'text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800/60' 
@@ -353,6 +363,8 @@ export const LinkCard: React.FC<LinkCardProps> = ({
             <div className={`p-2 rounded-xl shrink-0 ${
               isBroken
                 ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-800'
+                : isSuperStarred
+                ? 'bg-violet-100 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-300 dark:border-violet-500/30'
                 : isTopRatedOrRecommended 
                 ? 'bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-300 dark:border-amber-500/20' 
                 : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300'
@@ -370,7 +382,12 @@ export const LinkCard: React.FC<LinkCardProps> = ({
                 👑 Super Star
               </span>
             )}
-            {item.badge && !isBroken && (
+            {isRegularStarred && !item.badge && !isBroken && (
+              <span className="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-md border text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 border-amber-300 dark:border-amber-500/40 shadow-xs">
+                ⭐ Starred
+              </span>
+            )}
+            {item.badge && !isBroken && !(isSuperStarred && isPriorityBadge) && (
               <motion.span 
                 animate={isTopRatedOrRecommended ? { scale: [1, 1.04, 1] } : {}}
                 transition={{ duration: 2, repeat: Infinity }}
@@ -410,6 +427,8 @@ export const LinkCard: React.FC<LinkCardProps> = ({
           className={`font-bold text-sm mb-1 transition-colors flex items-center justify-between gap-1 relative z-10 ${
             isBroken
               ? 'text-rose-900 dark:text-rose-200 line-through'
+              : isSuperStarred
+              ? 'text-violet-900 dark:text-violet-100 group-hover:text-violet-600 dark:group-hover:text-violet-300'
               : isTopRatedOrRecommended 
               ? 'text-amber-900 dark:text-amber-100 group-hover:text-amber-600 dark:group-hover:text-amber-300' 
               : 'text-slate-900 dark:text-white group-hover:underline'
@@ -417,9 +436,11 @@ export const LinkCard: React.FC<LinkCardProps> = ({
         >
           <span className="line-clamp-1 flex items-center gap-1.5">
             {item.title}
-            {isTopRatedOrRecommended && !isBroken && (
+            {isSuperStarred && !isBroken ? (
+              <Sparkles className="w-3 h-3 text-violet-500 dark:text-violet-400 inline shrink-0 animate-pulse" />
+            ) : isTopRatedOrRecommended && !isBroken ? (
               <Sparkles className="w-3 h-3 text-amber-500 dark:text-amber-400 inline shrink-0 animate-pulse" />
-            )}
+            ) : null}
           </span>
           <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-500 shrink-0 transition-colors" />
         </a>

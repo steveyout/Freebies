@@ -23,6 +23,7 @@ import {
   Flame,
   ArrowUpDown,
   Star,
+  Crown,
   Award
 } from 'lucide-react';
 
@@ -39,12 +40,14 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
 
   const [activeSubId, setActiveSubId] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [onlySuperStarred, setOnlySuperStarred] = useState(false);
   const [onlyStarred, setOnlyStarred] = useState(false);
   const [onlyOpenSource, setOnlyOpenSource] = useState(false);
   const [onlyNoReg, setOnlyNoReg] = useState(false);
   const [onlySafe, setOnlySafe] = useState(false);
   const [sortBy, setSortBy] = useState<'ranking' | 'name' | 'newest'>('ranking');
   const [viewMode, setViewMode] = useState<'grid' | 'compact'>('grid');
+  const [showAllSuperStarred, setShowAllSuperStarred] = useState(false);
   const [showAllPriority, setShowAllPriority] = useState(false);
   const [visibleItemsLimit, setVisibleItemsLimit] = useState(24);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -304,34 +307,42 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
     return mergedSubcategories.flatMap((sub) => sub.items || []);
   }, [mergedSubcategories]);
 
-  // Priority Starred items for the top highlight section (Super Starred first, then Starred)
-  const priorityStarredItems = useMemo(() => {
+  // Super Starred items (Tier 1: Crown / Highest Priority)
+  const superStarredItems = useMemo(() => {
     return allMergedCategoryItems
-      .filter((i) => i.isSuperStarred || i.isStarred)
+      .filter((i) => Boolean(i.isSuperStarred))
       .sort((a, b) => {
-        if (a.isSuperStarred && !b.isSuperStarred) return -1;
-        if (!a.isSuperStarred && b.isSuperStarred) return 1;
-        if (a.isStarred && !b.isStarred) return -1;
-        if (!a.isStarred && b.isStarred) return 1;
         const scoreDiff = (b.score ?? 0) - (a.score ?? 0);
         if (scoreDiff !== 0) return scoreDiff;
         return (a.title || '').localeCompare(b.title || '');
       });
   }, [allMergedCategoryItems]);
 
-  // Filtered subcategories and items with vote ranking & star priority
+  // Starred items excluding Super Starred (Tier 2: Priority Starred)
+  const starredOnlyItems = useMemo(() => {
+    return allMergedCategoryItems
+      .filter((i) => Boolean(i.isStarred) && !i.isSuperStarred)
+      .sort((a, b) => {
+        const scoreDiff = (b.score ?? 0) - (a.score ?? 0);
+        if (scoreDiff !== 0) return scoreDiff;
+        return (a.title || '').localeCompare(b.title || '');
+      });
+  }, [allMergedCategoryItems]);
+
+  // Filtered subcategories and items with vote ranking & Super Star -> Star priority
   const filteredSubcategories = useMemo(() => {
     let subs = mergedSubcategories;
     if (activeSubId !== 'all') {
       subs = subs.filter((s) => s.id === activeSubId);
     }
 
-    return subs.map((sub) => {
+    const mapped = subs.map((sub, originalIndex) => {
       const mergedItems = sub?.items || [];
 
       const filteredItems = mergedItems.filter((item) => {
         if (!item) return false;
-        if (onlyStarred && !item.isStarred) return false;
+        if (onlySuperStarred && !item.isSuperStarred) return false;
+        if (onlyStarred && (!item.isStarred || item.isSuperStarred)) return false;
         if (onlyOpenSource && !item.isOpenSource) return false;
         if (onlyNoReg && !item.isNoReg) return false;
         if (onlySafe && item.safetyRating !== 'Safe') return false;
@@ -379,13 +390,27 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
       return {
         ...sub,
         items: sortedItems,
+        _originalIndex: originalIndex,
+        _superStarCount: sortedItems.filter((i) => Boolean(i.isSuperStarred)).length,
+        _starCount: sortedItems.filter((i) => Boolean(i.isStarred) && !i.isSuperStarred).length,
       };
     }).filter((sub) => sub.items.length > 0);
-  }, [mergedSubcategories, activeSubId, searchQuery, onlyStarred, onlyOpenSource, onlyNoReg, onlySafe, sortBy]);
+
+    // Float subcategories containing Super Starred items first, then Starred items
+    return mapped.sort((a, b) => {
+      if (a._superStarCount !== b._superStarCount) {
+        return b._superStarCount - a._superStarCount;
+      }
+      if (a._starCount !== b._starCount) {
+        return b._starCount - a._starCount;
+      }
+      return a._originalIndex - b._originalIndex;
+    });
+  }, [mergedSubcategories, activeSubId, searchQuery, onlySuperStarred, onlyStarred, onlyOpenSource, onlyNoReg, onlySafe, sortBy]);
 
   useEffect(() => {
     setVisibleItemsLimit(24);
-  }, [activeSubId, searchQuery, onlyStarred, onlyOpenSource, onlyNoReg, onlySafe, sortBy]);
+  }, [activeSubId, searchQuery, onlySuperStarred, onlyStarred, onlyOpenSource, onlyNoReg, onlySafe, sortBy]);
 
   const totalFilteredItems = useMemo(
     () => filteredSubcategories.reduce((acc, s) => acc + s.items.length, 0),
@@ -505,8 +530,65 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
         </button>
       </div>
 
-      {/* TOP PRIORITY STARRED SECTION (Highlights Starred Resources in this Category) */}
-      {priorityStarredItems.length > 0 && activeSubId === 'all' && !searchQuery.trim() && (
+      {/* TIER 1: SUPER STARRED SECTION (Crown Elite Picks in this Category) */}
+      {superStarredItems.length > 0 && activeSubId === 'all' && !searchQuery.trim() && !onlyStarred && (
+        <section className="relative overflow-hidden p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-violet-500/15 via-fuchsia-500/5 to-slate-100/50 dark:to-zinc-900/50 border border-violet-500/40 dark:border-violet-500/30 shadow-md space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-violet-500/20 pb-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-md shadow-violet-500/25 shrink-0">
+                <Crown className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    Super Starred {category.name} Picks
+                  </h2>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-violet-500/20 text-violet-800 dark:text-violet-300 border border-violet-500/40 px-2 py-0.5 rounded-full">
+                    👑 {superStarredItems.length} Super Starred
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                  Elite top-tier {category.name} favorites promoted above all other listings.
+                </p>
+              </div>
+            </div>
+
+            <div className="text-[11px] font-mono text-violet-700 dark:text-violet-300 flex items-center gap-1.5 self-start sm:self-center font-bold">
+              <Crown className="w-3.5 h-3.5" />
+              <span>Tier 1 Spotlight</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {(showAllSuperStarred ? superStarredItems : superStarredItems.slice(0, 6)).map((item) => (
+              <LinkCard
+                key={`super-star-${item.id}`}
+                item={item}
+                isBookmarked={bookmarkedIds.has(item.id)}
+                onToggleBookmark={toggleBookmark}
+                onReportBroken={openReportBroken}
+              />
+            ))}
+          </div>
+
+          {superStarredItems.length > 6 && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAllSuperStarred((prev) => !prev)}
+                className="px-4 py-1.5 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-800 dark:text-violet-300 border border-violet-500/30 text-xs font-mono font-bold transition-colors cursor-pointer"
+              >
+                {showAllSuperStarred
+                  ? 'Show Fewer Super Starred'
+                  : `Show All ${superStarredItems.length} Super Starred`}
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* TIER 2: STARRED SECTION (Priority Starred Resources in this Category) */}
+      {starredOnlyItems.length > 0 && activeSubId === 'all' && !searchQuery.trim() && !onlySuperStarred && (
         <section className="relative overflow-hidden p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-500/10 via-rose-500/5 to-slate-100/50 dark:to-zinc-900/50 border border-amber-500/30 dark:border-amber-500/20 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-500/20 pb-3">
             <div className="flex items-center gap-3">
@@ -514,12 +596,12 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
                 <Star className="w-5 h-5 fill-white text-white" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    Top Priority {category.name} Picks
+                    Starred {category.name} Picks
                   </h2>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full">
-                    {priorityStarredItems.length} Starred
+                    ⭐ {starredOnlyItems.length} Starred
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-zinc-400">
@@ -530,12 +612,12 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
 
             <div className="text-[11px] font-mono text-amber-600 dark:text-amber-400 flex items-center gap-1.5 self-start sm:self-center">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Highest Ranked</span>
+              <span>Tier 2 Priority</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {(showAllPriority ? priorityStarredItems : priorityStarredItems.slice(0, 6)).map((item) => (
+            {(showAllPriority ? starredOnlyItems : starredOnlyItems.slice(0, 6)).map((item) => (
               <LinkCard
                 key={`priority-${item.id}`}
                 item={item}
@@ -546,7 +628,7 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
             ))}
           </div>
 
-          {priorityStarredItems.length > 6 && (
+          {starredOnlyItems.length > 6 && (
             <div className="flex justify-center pt-2">
               <button
                 type="button"
@@ -554,8 +636,8 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
                 className="px-4 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-mono font-bold transition-colors cursor-pointer"
               >
                 {showAllPriority
-                  ? 'Show Fewer Priority Picks'
-                  : `Show All ${priorityStarredItems.length} Priority Picks`}
+                  ? 'Show Fewer Starred Picks'
+                  : `Show All ${starredOnlyItems.length} Starred Picks`}
               </button>
             </div>
           )}
@@ -592,7 +674,27 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
           </div>
 
           <button
-            onClick={() => setOnlyStarred(!onlyStarred)}
+            onClick={() => {
+              const next = !onlySuperStarred;
+              setOnlySuperStarred(next);
+              if (next) setOnlyStarred(false);
+            }}
+            className={`px-2.5 py-1 rounded-lg border text-[11px] transition-colors cursor-pointer flex items-center gap-1.5 ${
+              onlySuperStarred
+                ? 'bg-violet-100 dark:bg-violet-950/80 text-violet-800 dark:text-violet-300 border-violet-400 font-bold'
+                : 'bg-slate-50 dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-zinc-800'
+            }`}
+          >
+            <Crown className={`w-3 h-3 ${onlySuperStarred ? 'text-violet-500' : ''}`} />
+            <span>Super Stars ({superStarredItems.length})</span>
+          </button>
+
+          <button
+            onClick={() => {
+              const next = !onlyStarred;
+              setOnlyStarred(next);
+              if (next) setOnlySuperStarred(false);
+            }}
             className={`px-2.5 py-1 rounded-lg border text-[11px] transition-colors cursor-pointer flex items-center gap-1.5 ${
               onlyStarred
                 ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border-amber-300 font-bold'
@@ -600,7 +702,7 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
             }`}
           >
             <Star className={`w-3 h-3 ${onlyStarred ? 'fill-amber-400 text-amber-400' : ''}`} />
-            <span>Priority Stars ({priorityStarredItems.length})</span>
+            <span>Starred ({starredOnlyItems.length})</span>
           </button>
 
           <button
@@ -649,9 +751,10 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
       {filteredSubcategories.length === 0 ? (
         <div className="text-center py-12 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-400 space-y-3">
           <p>No resources found matching your active filter criteria.</p>
-          {(onlyStarred || onlyOpenSource || onlyNoReg || searchQuery) && (
+          {(onlySuperStarred || onlyStarred || onlyOpenSource || onlyNoReg || searchQuery) && (
             <button
               onClick={() => {
+                setOnlySuperStarred(false);
                 setOnlyStarred(false);
                 setOnlyOpenSource(false);
                 setOnlyNoReg(false);
