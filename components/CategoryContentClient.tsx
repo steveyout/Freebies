@@ -9,6 +9,7 @@ import { QuickFilters } from '@/components/QuickFilters';
 import { useModal } from '@/context/ModalContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useSocket } from '@/hooks/useSocket';
+import { normalizeResourceUrl } from '@/lib/urlUtils';
 import { 
   Filter, 
   Search, 
@@ -178,7 +179,6 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
     const seenIds = new Set<string>();
     const seenUrls = new Set<string>();
 
-    const normalizeUrl = (u?: string) => (u ? u.trim().replace(/\/+$/, '').toLowerCase() : '');
     const pickBestOverride = (a: any, b: any) => {
       if (!a) return b;
       if (!b) return a;
@@ -197,7 +197,7 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
     // Index dynamicOverrides by both id and normalized url so DB rows match even if IDs differ
     const overridesByUrl = new Map<string, any>();
     dynamicOverrides.forEach((r) => {
-      const norm = normalizeUrl(r?.url);
+      const norm = normalizeResourceUrl(r?.url);
       if (!norm) return;
       overridesByUrl.set(norm, pickBestOverride(overridesByUrl.get(norm), r));
     });
@@ -211,8 +211,11 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
     for (const sub of rawSubs) {
       const targetSub = subsWithOverrides.find((s) => s.id === sub.id)!;
       for (const item of sub?.items || []) {
+        const normUrl = normalizeResourceUrl(item.url);
+        if (seenIds.has(item.id) || (normUrl && seenUrls.has(normUrl))) {
+          continue;
+        }
         seenIds.add(item.id);
-        const normUrl = normalizeUrl(item.url);
         if (normUrl) seenUrls.add(normUrl);
 
         const override = pickBestOverride(
@@ -285,7 +288,7 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
     dynamicOverrides.forEach((dbItem) => {
       if (!dbItem?.id) return;
       if (seenIds.has(dbItem.id)) return;
-      const normDbUrl = normalizeUrl(dbItem.url);
+      const normDbUrl = normalizeResourceUrl(dbItem.url);
       if (normDbUrl && seenUrls.has(normDbUrl)) return;
       if (
         dbItem.category &&
@@ -297,6 +300,7 @@ export const CategoryContentClient: React.FC<CategoryContentClientProps> = ({
 
       placeIntoSubcategory(dbItem);
       seenIds.add(dbItem.id);
+      if (normDbUrl) seenUrls.add(normDbUrl);
     });
 
     return subsWithOverrides;

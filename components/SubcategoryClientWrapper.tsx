@@ -6,6 +6,7 @@ import { LinkCard } from '@/components/LinkCard';
 import { LinkCardSkeleton } from '@/components/LinkCardSkeleton';
 import { useModal } from '@/context/ModalContext';
 import { useSocket } from '@/hooks/useSocket';
+import { normalizeResourceUrl } from '@/lib/urlUtils';
 
 interface SubcategoryClientWrapperProps {
   subcategory: SubCategory;
@@ -72,7 +73,6 @@ export const SubcategoryClientWrapper: React.FC<SubcategoryClientWrapperProps> =
   }, [socket]);
 
   const items = useMemo(() => {
-    const normalizeUrl = (u?: string) => (u ? u.trim().replace(/\/+$/, '').toLowerCase() : '');
     const pickBestOverride = (a: any, b: any) => {
       if (!a) return b;
       if (!b) return a;
@@ -90,7 +90,7 @@ export const SubcategoryClientWrapper: React.FC<SubcategoryClientWrapperProps> =
 
     const overridesByUrl = new Map<string, any>();
     dynamicOverrides.forEach((r) => {
-      const norm = normalizeUrl(r?.url);
+      const norm = normalizeResourceUrl(r?.url);
       if (!norm) return;
       overridesByUrl.set(norm, pickBestOverride(overridesByUrl.get(norm), r));
     });
@@ -102,8 +102,11 @@ export const SubcategoryClientWrapper: React.FC<SubcategoryClientWrapperProps> =
 
     const baseItems: LinkItem[] = [];
     for (const item of subcategory?.items || []) {
+      const norm = normalizeResourceUrl(item.url);
+      if (seenIds.has(item.id) || (norm && seenUrls.has(norm))) {
+        continue;
+      }
       seenIds.add(item.id);
-      const norm = normalizeUrl(item.url);
       if (norm) seenUrls.add(norm);
       const override = pickBestOverride(
         dynamicOverrides.get(item.id),
@@ -137,12 +140,13 @@ export const SubcategoryClientWrapper: React.FC<SubcategoryClientWrapperProps> =
     // Include DB resources assigned to this subcategory
     dynamicOverrides.forEach((dbItem) => {
       if (!dbItem?.id || seenIds.has(dbItem.id)) return;
-      const norm = normalizeUrl(dbItem.url);
+      const norm = normalizeResourceUrl(dbItem.url);
       if (norm && seenUrls.has(norm)) return;
       const dbSub = (dbItem.subcategory || '').trim().toLowerCase();
       if (dbSub === subNameLower || dbSub === subIdLower) {
         baseItems.push(dbItem);
         seenIds.add(dbItem.id);
+        if (norm) seenUrls.add(norm);
       }
     });
 

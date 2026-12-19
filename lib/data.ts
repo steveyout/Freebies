@@ -3,6 +3,7 @@ import { FREEBIES_CATEGORIES, HOME_CATEGORY } from '@/data/freebiesData';
 import { DEFAULT_MARKDOWN_FILES } from '@/data/markdownData';
 import { parseMarkdownToCategories } from '@/utils/markdownParser';
 import categoriesJson from '@/data/categories.json';
+import { normalizeResourceUrl } from '@/lib/urlUtils';
 
 // Category Editorial Overviews for high-quality SEO content
 export interface CategoryEditorial {
@@ -254,8 +255,9 @@ export function getAllCategories(): Category[] {
     ? (categoriesJson as unknown as Category[])
     : FREEBIES_CATEGORIES;
 
-  const normalizeUrl = (u?: string) => (u ? u.trim().replace(/\/+$/, '').toLowerCase() : '');
   const freebiesCatMap = new Map(FREEBIES_CATEGORIES.map((c) => [c.id, c]));
+  const normalizeTitle = (t?: string) =>
+    (t || '').replace(/[\u200b-\u200f\u2060\ufeff]/g, '').trim().toLowerCase();
 
   return baseCategories.map((cat) => {
     const mdFilename = `${cat.id}.md`;
@@ -265,23 +267,32 @@ export function getAllCategories(): Category[] {
       items: [...(s.items || [])],
     }));
 
+    // Collect category-wide IDs, normalized URLs, and normalized titles
+    const categoryIds = new Set<string>();
+    const categoryUrls = new Set<string>();
+    const categoryTitles = new Set<string>();
+    for (const s of baseSubcategories) {
+      for (const it of s.items) {
+        categoryIds.add(it.id);
+        const normUrl = normalizeResourceUrl(it.url);
+        if (normUrl) categoryUrls.add(normUrl);
+        const normTitle = normalizeTitle(it.title);
+        if (normTitle) categoryTitles.add(normTitle);
+      }
+    }
+
     // Merge any items from FREEBIES_CATEGORIES (data/freebiesData.ts) not already present in categories.json
     const freebiesCat = freebiesCatMap.get(cat.id);
     if (freebiesCat) {
-      const existingIds = new Set<string>();
-      const existingUrls = new Set<string>();
-      for (const s of baseSubcategories) {
-        for (const it of s.items) {
-          existingIds.add(it.id);
-          const norm = normalizeUrl(it.url);
-          if (norm) existingUrls.add(norm);
-        }
-      }
-
       for (const freebiesSub of freebiesCat.subcategories || []) {
         const missingItems = (freebiesSub.items || []).filter((it) => {
-          const norm = normalizeUrl(it.url);
-          return !existingIds.has(it.id) && (!norm || !existingUrls.has(norm));
+          const norm = normalizeResourceUrl(it.url);
+          const normTitle = normalizeTitle(it.title);
+          return (
+            !categoryIds.has(it.id) &&
+            (!norm || !categoryUrls.has(norm)) &&
+            (!normTitle || !categoryTitles.has(normTitle))
+          );
         });
         if (missingItems.length === 0) continue;
 
@@ -298,9 +309,11 @@ export function getAllCategories(): Category[] {
         }
 
         missingItems.forEach((it) => {
-          existingIds.add(it.id);
-          const norm = normalizeUrl(it.url);
-          if (norm) existingUrls.add(norm);
+          categoryIds.add(it.id);
+          const norm = normalizeResourceUrl(it.url);
+          if (norm) categoryUrls.add(norm);
+          const normTitle = normalizeTitle(it.title);
+          if (normTitle) categoryTitles.add(normTitle);
         });
       }
     }
@@ -310,24 +323,61 @@ export function getAllCategories(): Category[] {
       if (parsedSubs.length > 0) {
         const mergedSubs = [...baseSubcategories];
         parsedSubs.forEach((parsedSub) => {
+          const uniqueParsed = parsedSub.items.filter((it) => {
+            const norm = normalizeResourceUrl(it.url);
+            const normTitle = normalizeTitle(it.title);
+            return (
+              !categoryIds.has(it.id) &&
+              (!norm || !categoryUrls.has(norm)) &&
+              (!normTitle || !categoryTitles.has(normTitle))
+            );
+          });
+          if (uniqueParsed.length === 0) return;
+
+          uniqueParsed.forEach((it) => {
+            categoryIds.add(it.id);
+            const norm = normalizeResourceUrl(it.url);
+            if (norm) categoryUrls.add(norm);
+            const normTitle = normalizeTitle(it.title);
+            if (normTitle) categoryTitles.add(normTitle);
+          });
+
           const existingIdx = mergedSubs.findIndex(
             (s) => s.id === parsedSub.id || s.name.toLowerCase() === parsedSub.name.toLowerCase()
           );
           if (existingIdx >= 0) {
             const existingSub = mergedSubs[existingIdx];
-            const existingUrls = new Set(existingSub.items.map((i) => i.url.toLowerCase()));
-            const uniqueParsed = parsedSub.items.filter((i) => !existingUrls.has(i.url.toLowerCase()));
             mergedSubs[existingIdx] = {
               ...existingSub,
               items: [...uniqueParsed, ...existingSub.items],
             };
           } else {
-            mergedSubs.push(parsedSub);
+            mergedSubs.push({ ...parsedSub, items: uniqueParsed });
           }
         });
         baseSubcategories = mergedSubs;
       }
     }
+
+    // Final category-wide URL dedupe pass across all subcategories
+    const finalSeenIds = new Set<string>();
+    const finalSeenUrls = new Set<string>();
+    baseSubcategories = baseSubcategories
+      .map((sub) => {
+        const dedupedItems = (sub.items || []).filter((it) => {
+          if (finalSeenIds.has(it.id)) return false;
+          const norm = normalizeResourceUrl(it.url);
+          if (norm && finalSeenUrls.has(norm)) return false;
+          finalSeenIds.add(it.id);
+          if (norm) finalSeenUrls.add(norm);
+          return true;
+        });
+        return {
+          ...sub,
+          items: dedupedItems,
+        };
+      })
+      .filter((sub) => sub.items.length > 0);
 
     return {
       ...cat,

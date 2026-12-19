@@ -8,6 +8,7 @@ import { LinkCardSkeleton } from './LinkCardSkeleton';
 import { useTheme } from '@/context/ThemeContext';
 import { useModal } from '@/context/ModalContext';
 import { useSocket } from '@/hooks/useSocket';
+import { normalizeResourceUrl } from '@/lib/urlUtils';
 import { 
   Search, 
   Filter, 
@@ -153,7 +154,6 @@ export const ExploreClient: React.FC<ExploreClientProps> = ({
 
   // Merge static links with dynamic overrides (match by id or normalized URL)
   const mergedLinks = useMemo(() => {
-    const normalizeUrl = (u?: string) => (u ? u.trim().replace(/\/+$/, '').toLowerCase() : '');
     const pickBestOverride = (a: any, b: any) => {
       if (!a) return b;
       if (!b) return a;
@@ -171,19 +171,26 @@ export const ExploreClient: React.FC<ExploreClientProps> = ({
 
     const overridesByUrl = new Map<string, any>();
     dynamicOverrides.forEach((r) => {
-      const norm = normalizeUrl(r?.url);
+      const norm = normalizeResourceUrl(r?.url);
       if (!norm) return;
       overridesByUrl.set(norm, pickBestOverride(overridesByUrl.get(norm), r));
     });
 
-    return allFlatLinks.map((link) => {
-      const norm = normalizeUrl(link.url);
+    const seenUrls = new Set<string>();
+    const result: LinkItem[] = [];
+    for (const link of allFlatLinks) {
+      const norm = normalizeResourceUrl(link.url);
+      if (norm && seenUrls.has(norm)) continue;
+      if (norm) seenUrls.add(norm);
       const override = pickBestOverride(
         dynamicOverrides.get(link.id),
         norm ? overridesByUrl.get(norm) : undefined
       );
-      if (!override) return link;
-      return {
+      if (!override) {
+        result.push(link);
+        continue;
+      }
+      result.push({
         ...link,
         title: override.title ?? link.title,
         url: override.url ?? link.url,
@@ -197,8 +204,9 @@ export const ExploreClient: React.FC<ExploreClientProps> = ({
         score: override.score !== undefined ? override.score : link.score,
         upvotesCount: override.upvotesCount !== undefined ? override.upvotesCount : link.upvotesCount,
         downvotesCount: override.downvotesCount !== undefined ? override.downvotesCount : link.downvotesCount,
-      };
-    });
+      });
+    }
+    return result;
   }, [allFlatLinks, dynamicOverrides]);
 
   const filteredLinks = useMemo(() => {

@@ -12,7 +12,8 @@ export function normalizeResourceUrl(rawUrl?: string | null): string {
     const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
     const pathname = parsed.pathname.replace(/\/+$/, '') || '';
     const search = parsed.search || '';
-    return `${parsed.protocol.toLowerCase()}//${host}${parsed.port ? `:${parsed.port}` : ''}${pathname}${search}`;
+    const hash = parsed.hash && parsed.hash !== '#' ? parsed.hash : '';
+    return `${parsed.protocol.toLowerCase()}//${host}${parsed.port ? `:${parsed.port}` : ''}${pathname}${search}${hash}`;
   } catch {
     return trimmed.replace(/\/+$/, '').toLowerCase();
   }

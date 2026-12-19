@@ -205,28 +205,6 @@
         "description": "Curated Adblocking resources.",
         "items": [
           {
-            "id": "freebies-ublock-origin",
-            "title": "uBlock Origin",
-            "url": "https://github.com/gorhill/uBlock",
-            "description": ", AdGuard or uBO Lite (MV3) / Note - Adblockers / Redundant Extensions",
-            "category": "adblocking",
-            "subcategory": "Adblocking",
-            "tags": [
-              "Open Source",
-              "Recommended",
-              "No Reg"
-            ],
-            "isStarred": true,
-            "isOpenSource": true,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": "⭐ Priority Starred",
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-uassets",
             "title": "uAssets",
             "url": "https://github.com/uBlockOrigin/uAssets/issues",
@@ -766,28 +744,6 @@
             ],
             "isStarred": true,
             "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": "⭐ Priority Starred",
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-quad9",
-            "title": "Quad9",
-            "url": "https://quad9.net/",
-            "description": "Malware, Phishing, Spyware & Botnet DNS Protection / GitHub",
-            "category": "adblocking",
-            "subcategory": "DNS Providers",
-            "tags": [
-              "Open Source",
-              "Recommended",
-              "No Reg"
-            ],
-            "isStarred": true,
-            "isOpenSource": true,
             "isNoAds": true,
             "isNoReg": true,
             "safetyRating": "Safe",
@@ -6766,26 +6722,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-cinejoy",
-            "title": "Cinejoy",
-            "url": "https://cinejoy.pk/",
-            "description": "4K / Dual Audio / External Subs / Ad-Toggle",
-            "category": "streaming",
-            "subcategory": "Stream Aggregators",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-7movies",
             "title": "7Movies",
             "url": "https://7movies.ws/",
@@ -12249,26 +12185,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-anify",
-            "title": "Anify",
-            "url": "https://anify.to/",
-            "description": "Sub / Dub",
-            "category": "streaming",
-            "subcategory": "Anime Streaming",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-tsukuyomi",
             "title": "Tsukuyomi",
             "url": "https://tsukuyomi.tv/",
@@ -13984,26 +13900,6 @@
             "lastVerified": "2026-11",
             "dateAdded": "2026-11-27",
             "addedBy": "community"
-          },
-          {
-            "id": "freebies-moonflix-1",
-            "title": "moonflix",
-            "url": "https://moonflix.com/",
-            "description": "Restored / Colorized Classic Films / Shows",
-            "category": "streaming",
-            "subcategory": "Classics / Public Domain",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
           }
         ]
       },
@@ -15604,26 +15500,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-ntv-1",
-            "title": "NTV",
-            "url": "https://ntv.cx/",
-            "description": ", 2 / Discord",
-            "category": "streaming",
-            "subcategory": "Live Sports",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-livetv",
             "title": "LiveTV",
             "url": "https://livetv.sx/enx/",
@@ -17119,46 +16995,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-f1-live-1",
-            "title": "F1 Live",
-            "url": "https://f1live.dpdns.org/",
-            "description": "Motorsports Replays",
-            "category": "streaming",
-            "subcategory": "Sports Replays",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-nontongp-1",
-            "title": "NontonGP",
-            "url": "https://replay.nontonx.com/",
-            "description": "Motorcycle Racing Replays",
-            "category": "streaming",
-            "subcategory": "Sports Replays",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-rugby24",
             "title": "Rugby24",
             "url": "https://rugby24.net/",
@@ -17629,26 +17465,6 @@
             "id": "freebies-m3u-iptv",
             "title": "M3U IPTV",
             "url": "https://m3u-ip.tv/browser",
-            "description": "IPTV Web Player",
-            "category": "streaming",
-            "subcategory": "IPTV Players",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-iptv-player-1",
-            "title": "IPTV Player",
-            "url": "https://iptv-player.me/",
             "description": "IPTV Web Player",
             "category": "streaming",
             "subcategory": "IPTV Players",
@@ -33005,26 +32821,6 @@
             "title": "Jumo-DL",
             "url": "https://jumo-dl.pages.dev/",
             "description": "Qobuz / FLAC / MP3",
-            "category": "streaming",
-            "subcategory": "Audio Ripping Sites",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-arcod-1",
-            "title": "⁠ARCOD",
-            "url": "https://arcod.xyz/",
-            "description": "Qobuz / FLAC / MP3 / Discord",
             "category": "streaming",
             "subcategory": "Audio Ripping Sites",
             "tags": [
@@ -72314,26 +72110,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-nsane-forums",
-            "title": "Nsane Forums",
-            "url": "https://nsaneforums.com/",
-            "description": "Nsane Forums — curated resource from Modded APKs.",
-            "category": "software",
-            "subcategory": "Modded APKs",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-sbenny",
             "title": "Sbenny",
             "url": "https://sbenny.com/",
@@ -73447,28 +73223,6 @@
             ],
             "isStarred": true,
             "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": "⭐ Priority Starred",
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-aurora-store",
-            "title": "Aurora Store",
-            "url": "https://auroraoss.com/",
-            "description": "Google Play Store Alt / GitLab / GitHub / Warning",
-            "category": "software",
-            "subcategory": "Untouched APKs",
-            "tags": [
-              "Open Source",
-              "Recommended",
-              "No Reg"
-            ],
-            "isStarred": true,
-            "isOpenSource": true,
             "isNoAds": true,
             "isNoReg": true,
             "safetyRating": "Safe",
@@ -75018,28 +74772,6 @@
             "title": "Acorn",
             "url": "https://acorn.blue/",
             "description": "Discord, ⁠Hydra / Discord / GitHub, RedditFilter / Note, Apollo Reborn / Subreddit / GitHub or Lurker - Reddit Clients / Make Sure to Follow the Guide",
-            "category": "software",
-            "subcategory": "Social Media Apps",
-            "tags": [
-              "Open Source",
-              "Recommended",
-              "No Reg"
-            ],
-            "isStarred": true,
-            "isOpenSource": true,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": "⭐ Priority Starred",
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-voyager-1",
-            "title": "Voyager",
-            "url": "https://apps.apple.com/app/id6451429762",
-            "description": "GitHub, Mlem / GitHub or Thunder / GitHub - Lemmy Clients",
             "category": "software",
             "subcategory": "Social Media Apps",
             "tags": [
@@ -85450,27 +85182,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-pocket-casts-1",
-            "title": "Pocket Casts",
-            "url": "https://www.pocketcasts.com/",
-            "description": "Podcast Player",
-            "category": "software",
-            "subcategory": "Android Podcasts / Radio",
-            "tags": [
-              "Recommended",
-              "No Reg"
-            ],
-            "isStarred": true,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": "⭐ Priority Starred",
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-iheartradio-1",
             "title": "IHeartRadio",
             "url": "https://play.google.com/store/apps/details?id=com.clearchannel.iheartradio.controller",
@@ -87589,26 +87300,6 @@
             "title": "Local Time Generator",
             "url": "https://www.icloud.com/shortcuts/6bd103c2be0148c1b9c30abb7a72bc94",
             "description": "Generate Discord Timestamps / Shortcut",
-            "category": "software",
-            "subcategory": "iOS Tools",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-utm-1",
-            "title": "UTM",
-            "url": "https://getutm.app/",
-            "description": "Virtual Machines",
             "category": "software",
             "subcategory": "iOS Tools",
             "tags": [
@@ -94491,28 +94182,7 @@
         "id": "software-torrenting",
         "name": "Torrenting",
         "description": "Curated Torrenting resources.",
-        "items": [
-          {
-            "id": "freebies-software",
-            "title": "Software",
-            "url": "https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/download/#wiki_.25BA_software_sites",
-            "description": "and Games.",
-            "category": "software",
-            "subcategory": "Torrenting",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          }
-        ]
+        "items": []
       },
       {
         "id": "software-torrent-sites",
@@ -95320,26 +94990,6 @@
             "title": "Tixati",
             "url": "https://tixati.com/",
             "description": "Torrent Client / Windows, Linux, Android",
-            "category": "software",
-            "subcategory": "Torrent Clients",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-biglybt-1",
-            "title": "BiglyBT",
-            "url": "https://www.biglybt.com/",
-            "description": "Torrent Client / Windows, macOS, Linux, Android",
             "category": "software",
             "subcategory": "Torrent Clients",
             "tags": [
@@ -96566,27 +96216,6 @@
             "isNoReg": true,
             "safetyRating": "Safe",
             "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-anna-s-archive",
-            "title": "Anna's Archive",
-            "url": "https://annas-archive.gl/",
-            "description": ", 2, 3 - Books / Comics / Mirrors / Deploy Locally / Matrix / Subreddit",
-            "category": "books-reading",
-            "subcategory": "Ebooks",
-            "tags": [
-              "Recommended",
-              "No Reg"
-            ],
-            "isStarred": true,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": "⭐ Priority Starred",
             "lastVerified": "2026-11",
             "dateAdded": "2026-11-27",
             "addedBy": "community"
@@ -98558,26 +98187,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-readest-1",
-            "title": "Readest",
-            "url": "https://web.readest.com/",
-            "description": "Readest — curated resource from Browser Ebook Readers.",
-            "category": "books-reading",
-            "subcategory": "Browser Ebook Readers",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-speeedy",
             "title": "Speeedy",
             "url": "https://speeedy.pages.dev/",
@@ -100309,26 +99918,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-baka-tsuki-1",
-            "title": "Baka-Tsuki",
-            "url": "https://www.baka-tsuki.org/project/?title=Main_Page",
-            "description": "Novels / Audio Recordings",
-            "category": "books-reading",
-            "subcategory": "Light Novels",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-ln-crawler-colab",
             "title": "LN-Crawler-Colab",
             "url": "https://colab.research.google.com/github/HongYue1/LightNovel-Crawler-Colab/blob/main/lightnovel_crawler.ipynb",
@@ -100805,26 +100394,6 @@
             "title": "Wattpad",
             "url": "https://wattpad.com/",
             "description": "Fanfiction / Downloader",
-            "category": "books-reading",
-            "subcategory": "Fanfiction / Stories",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-royal-road-1",
-            "title": "Royal Road",
-            "url": "https://royalroad.com/",
-            "description": "Fanfiction",
             "category": "books-reading",
             "subcategory": "Fanfiction / Stories",
             "tags": [
@@ -102017,26 +101586,6 @@
             "title": "r/audiobooksonyoutube",
             "url": "https://reddit.com/r/audiobooksonyoutube",
             "description": "r/audiobooksonyoutube — curated resource from Streaming.",
-            "category": "books-reading",
-            "subcategory": "Streaming",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-project-gutenberg",
-            "title": "Project Gutenberg",
-            "url": "https://www.gutenberg.org/browse/categories/1",
-            "description": "or Lex - Historical Fiction / Nonfiction",
             "category": "books-reading",
             "subcategory": "Streaming",
             "tags": [
@@ -109232,26 +108781,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-idoc-1",
-            "title": "IDoc",
-            "url": "https://idoc.pub/",
-            "description": "Document Search",
-            "category": "books-reading",
-            "subcategory": "Documents / Articles",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-higher-intellect",
             "title": "Higher Intellect",
             "url": "https://preterhuman.net/",
@@ -110004,26 +109533,6 @@
             "id": "freebies-the-black-vault",
             "title": "The Black Vault",
             "url": "https://www.theblackvault.com/",
-            "description": "Declassified Documents",
-            "category": "books-reading",
-            "subcategory": "Declassified / Leaked Documents",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-archives-gov-1",
-            "title": "Archives.gov",
-            "url": "https://www.archives.gov/",
             "description": "Declassified Documents",
             "category": "books-reading",
             "subcategory": "Declassified / Leaked Documents",
@@ -112808,26 +112317,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-anime-planet-1",
-            "title": "Anime-Planet",
-            "url": "https://anime-planet.com/",
-            "description": "Manga / Discord",
-            "category": "books-reading",
-            "subcategory": "Manga Recommendations",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-nevix",
             "title": "Nevix",
             "url": "https://nevix.com/",
@@ -112983,27 +112472,6 @@
             "title": "CrowBook",
             "url": "https://github.com/crowdagger/crowbook",
             "description": "Markdown to EPUB Converter",
-            "category": "books-reading",
-            "subcategory": "Helpful Sites / Apps",
-            "tags": [
-              "Open Source",
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": true,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-worldcat-1",
-            "title": "WorldCat",
-            "url": "https://www.worldcat.org/",
-            "description": ", Hoopla, Libby / Downloader, LibrarySearch or TRL - Search Local Libraries / Extension",
             "category": "books-reading",
             "subcategory": "Helpful Sites / Apps",
             "tags": [
@@ -129361,26 +128829,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-f2l-trainer-1",
-            "title": "F2L Trainer",
-            "url": "https://expertcuber.by/f2l.php",
-            "description": "Algorithm-Specific Trainers",
-            "category": "books-reading",
-            "subcategory": "Rubiks Cube",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-blindtrainer",
             "title": "BlindTrainer",
             "url": "https://blindtrainer.com/",
@@ -136254,26 +135702,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-beej-s-guides",
-            "title": "Beej's Guides",
-            "url": "https://www.beej.us/guide/",
-            "description": "or LearnByExample - Programming Guides",
-            "category": "books-reading",
-            "subcategory": "Developer Learning",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-codingame",
             "title": "CodinGame",
             "url": "https://www.codingame.com/",
@@ -142584,26 +142012,6 @@
             "title": "GradesCalculator",
             "url": "https://calculatecgpa.com",
             "description": "Calculate CGPA & GPA",
-            "category": "books-reading",
-            "subcategory": "Study Tools",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-studykit-1",
-            "title": "⁠StudyKit",
-            "url": "https://studytoolkit.vercel.app/",
-            "description": "Online Study Tools",
             "category": "books-reading",
             "subcategory": "Study Tools",
             "tags": [
@@ -165010,27 +164418,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-schist-1",
-            "title": "⁠Schist",
-            "url": "https://try.schist.app/",
-            "description": "Full-Featured / GitHub",
-            "category": "design-assets",
-            "subcategory": "Online Editors",
-            "tags": [
-              "Open Source",
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": true,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-paintfe-web",
             "title": "⁠PaintFE (Web)",
             "url": "https://www.paintfe.com/online/",
@@ -185456,28 +184843,6 @@
         "description": "Curated Official Model Sites resources.",
         "items": [
           {
-            "id": "freebies-google-ai-studio-1",
-            "title": "Google AI Studio",
-            "url": "https://aistudio.google.com/app/prompts/new_chat",
-            "description": "Gemini 4 Hydrogen / Google Sign-Up / Add Features / Subreddit / Discord",
-            "category": "ai-tools",
-            "subcategory": "Official Model Sites",
-            "tags": [
-              "Open Source",
-              "Recommended",
-              "No Reg"
-            ],
-            "isStarred": true,
-            "isOpenSource": true,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": "⭐ Priority Starred",
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-gemini",
             "title": "Gemini",
             "url": "https://gemini.google.com/",
@@ -187850,26 +187215,6 @@
             ],
             "isStarred": false,
             "isOpenSource": true,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-google-ai-studio-2",
-            "title": "Google AI Studio",
-            "url": "https://aistudio.google.com/generate-image",
-            "description": "Nano Banana 2 Lite / Editing / Google Login / Discord",
-            "category": "ai-tools",
-            "subcategory": "Image Generation",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
             "isNoAds": true,
             "isNoReg": true,
             "safetyRating": "Safe",
@@ -193276,27 +192621,6 @@
             "isNoReg": true,
             "safetyRating": "Safe",
             "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-itch-io",
-            "title": "itch.io",
-            "url": "https://itch.io/games/new-and-popular/featured/free",
-            "description": "Indie Games / Discord",
-            "category": "gaming-emulation",
-            "subcategory": "Indie Games",
-            "tags": [
-              "Recommended",
-              "No Reg"
-            ],
-            "isStarred": true,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": "⭐ Priority Starred",
             "lastVerified": "2026-11",
             "dateAdded": "2026-11-27",
             "addedBy": "community"
@@ -262984,26 +262308,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-fedidb-1",
-            "title": "FediDB",
-            "url": "https://fedidb.org/",
-            "description": "Network Statistics",
-            "category": "utility-tools",
-            "subcategory": "Fediverse Tools",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-fedi-tips",
             "title": "Fedi.Tips",
             "url": "https://fedi.tips/",
@@ -268677,26 +267981,6 @@
             "id": "freebies-webrelic",
             "title": "WebRelic",
             "url": "https://www.webrelics.org/",
-            "description": "Find Random Retro Sites",
-            "category": "utility-tools",
-            "subcategory": "Random Sites / Discovery",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-wiby-1",
-            "title": "Wiby",
-            "url": "https://www.wiby.me/",
             "description": "Find Random Retro Sites",
             "category": "utility-tools",
             "subcategory": "Random Sites / Discovery",
@@ -277599,27 +276883,6 @@
             "addedBy": "community"
           },
           {
-            "id": "freebies-world-monitor-1",
-            "title": "World Monitor",
-            "url": "https://tech.worldmonitor.app/",
-            "description": "Real-Time Tech News Aggregator / Monitor / Map / GitHub",
-            "category": "utility-tools",
-            "subcategory": "Tech News",
-            "tags": [
-              "Open Source",
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": true,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
             "id": "freebies-alternativeto-aggregator",
             "title": "AlternativeTo Aggregator",
             "url": "https://alternativeto.net/news/all/",
@@ -280892,26 +280155,6 @@
             "title": "Pimp My Money",
             "url": "https://pimpmymoney.net/",
             "description": "(Torrent) or HubSpot Academy - Digital Marketing Courses",
-            "category": "utility-tools",
-            "subcategory": "Career",
-            "tags": [
-              "No Reg"
-            ],
-            "isStarred": false,
-            "isOpenSource": false,
-            "isNoAds": true,
-            "isNoReg": true,
-            "safetyRating": "Safe",
-            "badge": null,
-            "lastVerified": "2026-11",
-            "dateAdded": "2026-11-27",
-            "addedBy": "community"
-          },
-          {
-            "id": "freebies-statista-1",
-            "title": "Statista",
-            "url": "https://statista.com/",
-            "description": "Market Statistic Search",
             "category": "utility-tools",
             "subcategory": "Career",
             "tags": [
