@@ -388,6 +388,21 @@ export const FREEBIES_CATEGORIES: Category[] = [
             githubFile: 'src/data/categories/software.md'
           },
           {
+            id: 'cineshot-studio',
+            title: 'CineShot Studio',
+            url: 'https://jungal.live/studio/',
+            description: 'Open-source (MIT core) browser screen recorder and demo video editor with damped spring auto-zoom, local OBS MP4 motion-hotspot zoom scanning, audio waveforms, and zero-upload WebCodecs H.264 MP4 export. Free 720p forever with no account.',
+            category: 'software',
+            subcategory: 'foss-utilities',
+            tags: ['Screen Recorder', 'Video Editor', 'WebCodecs', 'Open Source', 'Local-First'],
+            isOpenSource: true,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            githubFile: 'src/data/categories/software.md'
+          },
+          {
             id: 'localsend',
             title: 'LocalSend',
             url: 'https://localsend.org/',
