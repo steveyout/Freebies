@@ -991,6 +991,30 @@ export const FREEBIES_CATEGORIES: Category[] = [
             githubFile: 'src/data/categories/utilities.md'
           }
         ]
+      },
+      {
+        id: 'web-calculators',
+        name: 'Web Calculators & Health Tools',
+        description: 'Free, no-signup browser calculators and evidence-backed personal health utilities.',
+        items: [
+          {
+            id: 'caffeine-half-life-calculator',
+            title: 'Caffeine Half-Life & Sleep Cutoff Calculator',
+            url: 'https://www.prefecturestea.com/caffeine-half-life-calculator',
+            description: 'Free, no-signup client-side calculator modeling caffeine half-life decay across EFSA (2 h / 4 h / 8 h) adult metabolism profiles and bedtime cutoff times across 31 coffees, matcha servings, Japanese teas, and 0 mg tisanes. Backed by CC-BY-4.0 open pharmacokinetic data.',
+            category: 'utility-tools',
+            subcategory: 'web-calculators',
+            tags: ['Calculator', 'Caffeine', 'Sleep', 'No Login', 'Health'],
+            isOpenSource: false,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-20',
+            addedBy: 'carrabre',
+            githubFile: 'src/data/categories/utilities.md'
+          }
+        ]
       }
     ]
   }
