@@ -661,6 +661,22 @@ export const FREEBIES_CATEGORIES: Category[] = [
             dateAdded: '2026-12-18',
             addedBy: 'liuxiaopai-ai',
             githubFile: 'src/data/categories/dev.md'
+          },
+          {
+            id: 'b2b-influencers',
+            title: 'B2B Influencers',
+            url: 'https://b2binfluencer.marketing/for-agents/',
+            description: 'Search B2B newsletters, podcasts and creators by topic through a free read-only API or MCP server without an API key. Data reuse requires attribution, and monitoring multiple brands costs extra.',
+            category: 'dev-tools',
+            subcategory: 'hosting-db',
+            tags: ['API', 'MCP', 'Newsletters', 'Podcasts', 'No Login'],
+            isOpenSource: false,
+            isNoReg: true,
+            safetyRating: 'Freemium',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-21',
+            addedBy: 'timkeeeeeen',
+            githubFile: 'data/freebiesData.ts'
           }
         ]
       },
