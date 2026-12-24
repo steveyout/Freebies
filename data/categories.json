@@ -191102,6 +191102,25 @@
             "badge": "🎮 Indie Hub",
             "lastVerified": "2026-07",
             "githubFile": "src/data/categories/gaming.md"
+          },
+          {
+            "id": "bopbop",
+            "title": "Bopbop",
+            "url": "https://www.bopbop.toys/",
+            "description": "Play 14 free browser toys. Tap to pop soap bubbles or drag a brush across a rug and hear each stroke.",
+            "category": "gaming-emulation",
+            "subcategory": "emulators-clients",
+            "tags": [
+              "Browser Games",
+              "Indie Games",
+              "Free",
+              "No Registration"
+            ],
+            "safetyRating": "Safe",
+            "isOpenSource": false,
+            "isNoReg": true,
+            "dateAdded": "2026-12-23",
+            "addedBy": "zhangdashan"
           }
         ]
       },
