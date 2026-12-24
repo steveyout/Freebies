@@ -692,6 +692,22 @@ export const FREEBIES_CATEGORIES: Category[] = [
             dateAdded: '2026-12-21',
             addedBy: 'timkeeeeeen',
             githubFile: 'data/freebiesData.ts'
+          },
+          {
+            id: 'maestro-b2b-ad-library',
+            title: 'Maestro B2B Ad Library',
+            url: 'https://maestrogtm.com/b2b-ad-library/connect/',
+            description: 'Search LinkedIn and Meta ads by brand or keyword through a free MCP server or REST API. Searching requires no account or API key, while saving ads to boards requires a personal key.',
+            category: 'dev-tools',
+            subcategory: 'hosting-db',
+            tags: ['API', 'MCP', 'Advertising', 'LinkedIn', 'Meta'],
+            isOpenSource: false,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-23',
+            addedBy: 'timkeeeeeen',
+            githubFile: 'data/freebiesData.ts'
           }
         ]
       },
