@@ -758,6 +758,23 @@ export const FREEBIES_CATEGORIES: Category[] = [
             safetyRating: 'Safe',
             lastVerified: '2026-06',
             githubFile: 'src/data/categories/dev.md'
+          },
+          {
+            id: 'number-base-converter',
+            title: 'Number Base Converter',
+            url: 'https://base-converter.com/',
+            description: 'Converts integers between binary, decimal and hexadecimal in the browser. Results stay exact beyond 64 bits.',
+            category: 'dev-tools',
+            subcategory: 'coding-utilities',
+            tags: ['Binary', 'Hexadecimal', 'Converter', 'No Registration'],
+            isOpenSource: false,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-25',
+            addedBy: 'Serpalnik',
+            githubFile: 'data/freebiesData.ts'
           }
         ]
       }
@@ -820,6 +837,23 @@ export const FREEBIES_CATEGORIES: Category[] = [
             dateAdded: '2026-12-17',
             addedBy: 'runshouse',
             githubFile: 'src/data/categories/design.md'
+          },
+          {
+            id: 'image-format-converter',
+            title: 'Image Format Converter',
+            url: 'https://image-format-converter.com/',
+            description: 'Converts one PNG, JPEG or static WebP image to either of the other two formats in the browser, without uploading it.',
+            category: 'design-assets',
+            subcategory: 'web-editors',
+            tags: ['WebP', 'PNG', 'JPEG', 'Converter', 'No Registration'],
+            isOpenSource: false,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-25',
+            addedBy: 'Serpalnik',
+            githubFile: 'data/freebiesData.ts'
           }
         ]
       },
