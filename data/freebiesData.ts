@@ -1094,6 +1094,23 @@ export const FREEBIES_CATEGORIES: Category[] = [
             dateAdded: '2026-12-20',
             addedBy: 'carrabre',
             githubFile: 'src/data/categories/utilities.md'
+          },
+          {
+            id: 'chroma-studio-calculator',
+            title: 'Chroma Audio Studio BPM & 808 Frequency Calculator',
+            url: 'https://haidood.github.io/chroma-release/tools/studio-calc/',
+            description: 'Free, no-signup client-side studio calculator for BPM-to-ms delay times (straight, dotted, triplet), LFO Hz rates, BPM-synced reverb pre-delay and decay, and an interactive WebAudio 808 sub-bass keyboard (C1 to B2) with mono crossover and EQ guides.',
+            category: 'utility-tools',
+            subcategory: 'web-calculators',
+            tags: ['Calculator', 'Audio', 'Music Production', 'BPM', 'No Login'],
+            isOpenSource: false,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-26',
+            addedBy: 'haidood',
+            githubFile: 'src/data/categories/utilities.md'
           }
         ]
       }
