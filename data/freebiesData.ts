@@ -1010,7 +1010,8 @@ export const FREEBIES_CATEGORIES: Category[] = [
             lastVerified: '2026-07',
             githubFile: 'src/data/categories/gaming.md'
           }
-        ]      },
+        ]
+      },
       {
         id: 'gaming-emulation-retro-browser-emulators',
         name: 'Retro Browser Emulators',
