@@ -1010,6 +1010,30 @@ export const FREEBIES_CATEGORIES: Category[] = [
             lastVerified: '2026-07',
             githubFile: 'src/data/categories/gaming.md'
           }
+        ]      },
+      {
+        id: 'gaming-emulation-retro-browser-emulators',
+        name: 'Retro Browser Emulators',
+        items: [
+          {
+            id: 'retro-games-lib',
+            title: 'Retro Games Lib',
+            url: 'https://retrogameslib.com/',
+            description: 'Retro Consoles / Multiple-Emulators',
+            category: 'gaming-emulation',
+            subcategory: 'Retro Browser Emulators',
+            tags: ['No Reg'],
+            isStarred: false,
+            isOpenSource: false,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            badge: null,
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-27',
+            addedBy: 'sebegit',
+            githubFile: 'data/freebiesData.ts'
+          }
         ]
       }
     ]
