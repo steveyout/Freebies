@@ -854,6 +854,40 @@ export const FREEBIES_CATEGORIES: Category[] = [
             dateAdded: '2026-12-25',
             addedBy: 'Serpalnik',
             githubFile: 'data/freebiesData.ts'
+          },
+          {
+            id: 'bunny-cleaner-heic-to-jpg',
+            title: 'Bunny Cleaner HEIC to JPG',
+            url: 'https://bunnycleaner.com/heic-to-jpg/',
+            description: 'Convert iPhone photos to JPEG before importing them into an editor that cannot read HEIC. Processes up to ten files locally.',
+            category: 'design-assets',
+            subcategory: 'web-editors',
+            tags: ['HEIC', 'HEIF', 'JPEG'],
+            isOpenSource: false,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-29',
+            addedBy: 'gallout',
+            githubFile: 'data/freebiesData.ts'
+          },
+          {
+            id: 'bunny-sign-signature-generator',
+            title: 'Bunny Sign Signature Generator',
+            url: 'https://sign.bunnypdf.com/signature-generator/',
+            description: 'Draw a signature in the browser and download it as a transparent PNG that can be layered over an image or document.',
+            category: 'design-assets',
+            subcategory: 'web-editors',
+            tags: ['Signature', 'PNG', 'Drawing'],
+            isOpenSource: false,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-29',
+            addedBy: 'gallout',
+            githubFile: 'data/freebiesData.ts'
           }
         ]
       },
