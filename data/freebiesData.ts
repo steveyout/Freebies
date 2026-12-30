@@ -708,6 +708,22 @@ export const FREEBIES_CATEGORIES: Category[] = [
             dateAdded: '2026-12-23',
             addedBy: 'timkeeeeeen',
             githubFile: 'data/freebiesData.ts'
+          },
+          {
+            id: 'agent-parts',
+            title: 'Agent Parts',
+            url: 'https://agentparts.dev/data/',
+            description: 'Find MCP servers that support OAuth and a read-only option on the same connection. The free REST API and read-only MCP server return dated records with links to the original documentation.',
+            category: 'dev-tools',
+            subcategory: 'hosting-db',
+            tags: ['API', 'MCP', 'Developer Tools', 'No Login'],
+            isOpenSource: false,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2026-12',
+            dateAdded: '2026-12-30',
+            addedBy: 'yusen-dev',
+            githubFile: 'data/freebiesData.ts'
           }
         ]
       },
