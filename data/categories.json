@@ -144662,6 +144662,23 @@
             "safetyRating": "Safe",
             "lastVerified": "2026-06",
             "githubFile": "src/data/categories/dev.md"
+          },
+          {
+            "id": "prism-localization",
+            "title": "Prism",
+            "url": "https://thamaraiselvans2005.github.io/prism/",
+            "description": "Check translated labels at different text sizes and compare JSON dictionaries for missing keys and placeholders.",
+            "category": "dev-tools",
+            "subcategory": "coding-utilities",
+            "tags": [
+              "Localization",
+              "Testing",
+              "Open Source"
+            ],
+            "safetyRating": "Safe",
+            "isOpenSource": true,
+            "dateAdded": "2026-12-27",
+            "addedBy": "ThamaraiselvanS2005"
           }
         ]
       },
