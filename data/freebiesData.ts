@@ -775,6 +775,23 @@ export const FREEBIES_CATEGORIES: Category[] = [
             dateAdded: '2026-12-25',
             addedBy: 'Serpalnik',
             githubFile: 'data/freebiesData.ts'
+          },
+          {
+            id: 'scroll-cadence',
+            title: 'ScrollCadence',
+            url: 'https://github.com/coderpan/ScrollCadence',
+            description: 'Zero-dependency MIT Swift 6 package and cadence-demo CLI for diagnosing macOS AppKit scroll-input cadence and frame-interval jitter.',
+            category: 'dev-tools',
+            subcategory: 'coding-utilities',
+            tags: ['macOS', 'Swift', 'CLI', 'Diagnostics', 'Open Source'],
+            isOpenSource: true,
+            isNoAds: true,
+            isNoReg: true,
+            safetyRating: 'Safe',
+            lastVerified: '2027-01',
+            dateAdded: '2027-01-02',
+            addedBy: 'coderpan',
+            githubFile: 'data/freebiesData.ts'
           }
         ]
       }
